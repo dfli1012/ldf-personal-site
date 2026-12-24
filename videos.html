@@ -27,8 +27,8 @@ h1 .grad{background:linear-gradient(92deg,var(--pink),var(--peach) 55%,var(--blu
 .cat::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,197,.22),transparent 70%)}
 .cat:nth-child(2)::after{background:radial-gradient(circle,rgba(168,200,236,.22),transparent 70%)}
 .cat:nth-child(3)::after{background:radial-gradient(circle,rgba(255,201,163,.22),transparent 70%)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding-bottom:90px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.3s}
+.grid{columns:3;column-gap:18px;padding-bottom:90px}@media(max-width:900px){.grid{columns:2}}@media(max-width:560px){.grid{columns:1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.3s;break-inside:avoid;margin-bottom:18px}
 .card:hover{transform:translateY(-5px);border-color:#453832}
 .card video{width:100%;display:block;object-fit:contain;background:#000;aspect-ratio:9/16}
 .card.wide video{aspect-ratio:16/9;object-fit:contain}
