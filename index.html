@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koh 的作品 · 创作与工程</title>
+<meta name="description" content="Koh 的个人作品站：一二布布 AI 创作视频、多组学 AI 工程项目与学习工具。">
+<style>
+:root{--bg:#fff8f1;--ink:#3d2c29;--mut:#8a7168;--pink:#f6c9c0;--deep:#c96f5a;--card:#fff;--line:#f0ddd2}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px;text-align:center}
+.eyebrow{letter-spacing:.35em;font-size:12px;color:var(--deep)}
+h1{font-size:clamp(34px,6vw,56px);margin:14px 0 10px}
+.sub{color:var(--mut);font-size:17px;line-height:1.7;max-width:640px;margin:0 auto}
+nav{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;padding:8px 18px;border-radius:999px;font-size:14px}
+section{padding:34px 0}
+h2{font-size:26px;margin:0 0 6px}.hint{color:var(--mut);margin:0 0 20px}
+.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}@media(max-width:640px){.videos{grid-template-columns:1fr}}.wide{grid-column:1/-1}.wide video{aspect-ratio:16/9!important}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#f3e4da}
+.vcard .t{padding:14px 16px}.vcard b{font-size:16px}.vcard p{color:var(--mut);font-size:14px;line-height:1.6;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.tag{display:inline-block;background:#fbe9e2;color:var(--deep);font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.pcard b{font-size:17px;display:block}.pcard p{color:var(--mut);font-size:14px;line-height:1.7;margin:8px 0 0}
+.about{background:linear-gradient(135deg,#fbe9e2,#fff);border:1px solid var(--line);border-radius:22px;padding:28px;line-height:1.9}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:36px 0 48px}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1714;--ink:#f3e7df;--mut:#b79c90;--card:#2a211d;--line:#3d2f29}.about{background:linear-gradient(135deg,#33241f,#241b17)}nav a{background:#2a211d}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">KOH · WORKS</div><h1>把想法做成东西</h1>
+<p class="sub">这里放我的作品：先是创作，一二布布的 AI 视频实验；然后是工程，多组学与 AI 落地的真实项目。</p>
+<nav><a href="#create">创作</a><a href="#projects">工程项目</a><a href="#tools">空间与工具</a><a href="#about">关于</a></nav></header>
+
+<section id="create"><h2>创作 · 一二布布</h2><p class="hint">极简麻薯脸，严格原版。点开即可播放。</p>
+<div class="videos">
+<div class="vcard"><video src="assets/sofa-orbit.mp4" poster="assets/sofa-orbit.jpg" controls playsinline preload="metadata"></video><div class="t"><b>蓝色沙发轨道转场</b><p>复刻爆火 Sofa Orbit 换装：镜头绕沙发垂直轨道飞行，俯拍、翻转、遮挡藏换装，再升回俯拍。</p></div></div>
+<div class="vcard"><video src="assets/dinner.mp4" poster="assets/dinner.jpg" controls playsinline preload="metadata"></video><div class="t"><b>餐厅大餐</b><p>遮眼转场进餐厅，一二布布的 14 秒真动画。</p></div></div>
+<div class="vcard"><video src="assets/wogu.mp4" poster="assets/wogu.jpg" controls playsinline preload="metadata"></video><div class="t"><b>握固 90 秒</b><p>代码动画：三段节奏共 100 次握紧放开，一二布布随松握同步变化，滑块碰底变绿。</p></div></div>
+</div></section>
+
+<section id="projects"><h2>工程项目</h2><p class="hint">生命科学与 AI 落地，脱敏展示，不放公司与客户资料。</p>
+<div class="grid">
+<div class="pcard"><span class="tag">知识问答 Agent</span><b>多组学知识库问答</b><p>面向内部销售的混合检索问答：BM25 + Dense 融合、澄清门禁、数字一致性校验、台账与追溯、权限与 CI。</p></div>
+<div class="pcard"><span class="tag">Skill</span><b>机器学习建模与自动报告</b><p>蛋白组 / 代谢组二分类标志物建模：核心统计冻结、严格结构校验、人工质控门、嵌套交叉验证防泄漏。</p></div>
+<div class="pcard"><span class="tag">Skill</span><b>Paper2Ppt 文献流水线</b><p>售前文献调研到逐篇精读 deck、方案页与讲解视频，带完整性硬闸门与独立复核。</p></div>
+<div class="pcard"><span class="tag">R 语言流程</span><b>ML_pack</b><p>早期自己写的组学机器学习自动化流程：严谨嵌套交叉验证筛选候选标志物，观察模型泛化能力。</p></div>
+</div></section>
+
+<section id="tools"><h2>空间与工具</h2><p class="hint">活的产品感，持续更新中。</p>
+<div class="grid">
+<div class="pcard"><span class="tag">每小时更新</span><b>AI 情报站</b><p>AI 资讯、订阅额度重置信号、待发布模型雷达与 Harness 工程动态，分板块浏览。</p></div>
+<div class="pcard"><span class="tag">每小时刷新</span><b>GitHub 每日榜单</b><p>飙升 / 日 / 周 / 月 / 新星 / 总榜六榜，官方 Trending 与公开 API 真实数字。</p></div>
+<div class="pcard"><span class="tag">引导式学习</span><b>国内 FDE 面试半年计划</b><p>24 课带学带练带测，机制、边界与坑讲透，大厂真实题批改。</p></div>
+</div></section>
+
+<section id="about"><div class="about"><h2>关于 Koh</h2>
+<p>十年生命科学售前与售后，覆盖蛋白组、代谢组、转录组、单细胞与空间组学；独立对接过百万级大项目的方案调研、分析对接与执行。现在把这份现场经验做成 AI 产品与工具，也在向 Forward Deployed Engineer 方向推进。</p>
+<p>信条很简单：先做出能看的东西，再谈好不好。</p></div></section>
+<footer>© 2026 Koh · westfaq.online</footer>
+</div></body></html>
