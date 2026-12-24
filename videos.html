@@ -27,8 +27,8 @@ h1 .grad{background:linear-gradient(92deg,var(--pink),var(--peach) 55%,var(--blu
 .cat::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,197,.22),transparent 70%)}
 .cat:nth-child(2)::after{background:radial-gradient(circle,rgba(168,200,236,.22),transparent 70%)}
 .cat:nth-child(3)::after{background:radial-gradient(circle,rgba(255,201,163,.22),transparent 70%)}
-.grid{columns:3;column-gap:18px;padding-bottom:90px}@media(max-width:900px){.grid{columns:2}}@media(max-width:560px){.grid{columns:1}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.3s;break-inside:avoid;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:90px;align-items:start}.card.wide{grid-column:1/-1}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.3s;}
 .card:hover{transform:translateY(-5px);border-color:#453832}
 .card video{width:100%;display:block;object-fit:contain;background:#000;aspect-ratio:9/16}
 .card.wide video{aspect-ratio:16/9;object-fit:contain}
@@ -53,8 +53,8 @@ footer b{color:var(--ink);font-size:20px}
 <h1>视频<span class="grad">创作</span></h1>
 <p class="sub">一二布布全程极简麻薯脸：无鼻子、无口鼻凸起，只有低位黑豆眼、两眼正中的小嘴和圆腮红。脸要准，声音不对宁可静音。点开即可播放。</p></header>
 <div class="grid">
-<div class="card reveal"><video src="assets/sofa-orbit.mp4" poster="assets/sofa-orbit.jpg" controls playsinline preload="metadata"></video><div class="meta"><span class="tag">轨道转场</span><b>蓝色沙发换装</b><p>复刻爆火 Sofa Orbit：镜头绕沙发垂直轨道飞行，俯拍、翻转、落到沙发背后藏换装，再升回俯拍。</p></div></div>
 <div class="card wide reveal"><video src="assets/dinner.mp4" poster="assets/dinner.jpg" controls playsinline preload="metadata"></video><div class="meta"><span class="tag">真动画</span><b>餐厅大餐</b><p>布布合上电脑、遮眼转场，把一二带去吃大餐。14 秒真动画。</p></div></div>
+<div class="card reveal"><video src="assets/sofa-orbit.mp4" poster="assets/sofa-orbit.jpg" controls playsinline preload="metadata"></video><div class="meta"><span class="tag">轨道转场</span><b>蓝色沙发换装</b><p>复刻爆火 Sofa Orbit：镜头绕沙发垂直轨道飞行，俯拍、翻转、落到沙发背后藏换装，再升回俯拍。</p></div></div>
 <div class="card reveal"><video src="assets/wogu.mp4" poster="assets/wogu.jpg" controls playsinline preload="metadata"></video><div class="meta"><span class="tag">代码动画</span><b>握固 90 秒</b><p>三段节奏共 100 次握紧放开，一二布布随松握同步变化，滑块碰底变绿。</p></div></div>
 </div>
 <footer><div><b>Koh</b><br>westfaq.online</div><div>© 2026 Koh · 把想法做成东西</div></footer></div>
