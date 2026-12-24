@@ -30,8 +30,8 @@ h1 .grad{background:linear-gradient(92deg,var(--pink),var(--peach) 55%,var(--blu
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding-bottom:90px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.3s}
 .card:hover{transform:translateY(-5px);border-color:#453832}
-.card video{width:100%;display:block;object-fit:cover;background:#241c19;aspect-ratio:9/12}
-.card.wide video{aspect-ratio:16/9}
+.card video{width:100%;display:block;object-fit:contain;background:#000;aspect-ratio:9/16}
+.card.wide video{aspect-ratio:16/9;object-fit:contain}
 .meta{padding:20px 22px 24px}.meta b{font-size:18px}.meta p{color:var(--mut);font-size:14px;line-height:1.7;margin-top:6px}
 .tag{display:inline-block;font-size:12px;color:var(--pink);border:1px solid #4a3238;padding:3px 11px;border-radius:999px;margin-bottom:10px}
 .tools{border-top:1px solid var(--line);margin-bottom:90px}
