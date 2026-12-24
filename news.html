@@ -1,78 +1,85 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 资讯 · Koh</title><meta name="description" content="每日重要 AI 资讯：每日资讯、额度重置、待发布雷达、Harness 工程。"><style>
+<title>AI 资讯 · Koh</title><meta name="description" content="每日重要 AI 资讯卡片。"><style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0e0c0b;--panel:#171312;--ink:#f5ece4;--mut:#a8988c;--pink:#ffb7c5;--peach:#ffc9a3;--blue:#a8c8ec;--line:#2a2320}
-html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
-::selection{background:var(--pink);color:#231416}
-.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 400px at 15% 0%,rgba(255,183,197,.14),transparent 60%),radial-gradient(700px 500px at 90% 20%,rgba(168,200,236,.12),transparent 60%)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative}
-nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(23,19,18,.72);backdrop-filter:blur(14px);border:1px solid var(--line)}
-nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:8px 18px;border-radius:999px;transition:.25s;white-space:nowrap}
-nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}nav a.logo{color:var(--ink);font-weight:700}nav a.on{color:#231416;background:var(--pink);font-weight:600}
-header{padding:160px 0 60px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.3em;color:var(--pink);border:1px solid var(--line);padding:8px 16px;border-radius:999px}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:#7ee2a8;display:block;animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.3}}
-h1{font-size:clamp(48px,8.5vw,104px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:32px 0 22px}
-h1 .grad{background:linear-gradient(92deg,var(--pink),var(--peach) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:clamp(16px,2.2vw,20px);color:var(--mut);line-height:1.8;max-width:620px}
-.stats{display:flex;gap:44px;margin-top:46px;flex-wrap:wrap}.stats b{font-size:32px;display:block}.stats span{color:var(--mut);font-size:13px}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 0 90px}
-@media(max-width:820px){.cats{grid-template-columns:1fr}}
-.cat{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:34px;transition:.3s;position:relative;overflow:hidden}
-.cat:hover{transform:translateY(-5px);border-color:#453832}
-.cat .no{color:var(--pink);font-size:13px;letter-spacing:.25em}
-.cat h2{font-size:32px;margin:16px 0 10px}.cat p{color:var(--mut);line-height:1.8;font-size:15px}
-.cat .go{margin-top:26px;color:var(--pink);font-size:15px}
-.cat::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,197,.22),transparent 70%)}
-.cat:nth-child(2)::after{background:radial-gradient(circle,rgba(168,200,236,.22),transparent 70%)}
-.cat:nth-child(3)::after{background:radial-gradient(circle,rgba(255,201,163,.22),transparent 70%)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding-bottom:90px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.3s}
-.card:hover{transform:translateY(-5px);border-color:#453832}
-.card video{width:100%;display:block;object-fit:cover;background:#241c19;aspect-ratio:9/12}
-.card.wide video{aspect-ratio:16/9}
-.meta{padding:20px 22px 24px}.meta b{font-size:18px}.meta p{color:var(--mut);font-size:14px;line-height:1.7;margin-top:6px}
-.tag{display:inline-block;font-size:12px;color:var(--pink);border:1px solid #4a3238;padding:3px 11px;border-radius:999px;margin-bottom:10px}
-.tools{border-top:1px solid var(--line);margin-bottom:90px}
-.tool{display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--line);transition:.25s}
-.tool:hover{background:rgba(255,255,255,.025);padding-left:22px}
-.tool .idx{color:var(--mut);font-size:14px}.tool b{font-size:22px;display:block;margin-bottom:6px}
-.tool p{color:var(--mut);line-height:1.7;font-size:15px;max-width:640px}.tool .arr{font-size:26px;color:var(--pink)}
-.about{padding:56px;border-radius:30px;background:linear-gradient(135deg,#2a1d22,#141110 65%);border:1px solid var(--line);margin-bottom:90px}
-.about p{color:var(--mut);line-height:2;font-size:17px;max-width:760px}
-.about .big{color:var(--ink);font-size:clamp(24px,3.6vw,36px);line-height:1.55;font-weight:700;margin-bottom:22px}
-footer{padding:40px 0 54px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-footer b{color:var(--ink);font-size:20px}
-.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.on{opacity:1;transform:none}
-
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 34px}
-.filters button{cursor:pointer;background:transparent;color:var(--mut);border:1px solid var(--line);padding:10px 22px;border-radius:999px;font-size:15px;transition:.25s;font-family:inherit}
+:root{--bg:#faf6ef;--paper:#fffdf8;--ink:#2b2118;--mut:#8a7a68;--acc:#c96f5a;--acc2:#7a9e7e;--line:#e9ddcb;--chip:#f3e9d8}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+::selection{background:#f6c9c0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+nav .logo span{color:var(--acc)}
+nav .links{display:flex;gap:6px}
+nav .links a{color:var(--mut);text-decoration:none;font-size:15px;padding:7px 15px;border-radius:999px}
+nav .links a:hover{color:var(--ink);background:var(--chip)}
+nav .links a.on{color:#fff;background:var(--acc);font-weight:600}
+header{padding:84px 0 44px}
+.kicker{color:var(--acc);letter-spacing:.28em;font-size:13px;font-weight:600}
+h1{font-family:Georgia,"Songti SC","STSong",serif;font-size:clamp(42px,7vw,72px);line-height:1.18;font-weight:800;margin:20px 0 22px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:18px;color:#5d4f40;max-width:680px;line-height:1.95}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.chip{background:var(--chip);border:1px solid var(--line);padding:7px 16px;border-radius:999px;font-size:14px}
+section{padding:44px 0}
+.sec-no{color:var(--acc);letter-spacing:.25em;font-size:13px;font-weight:600}
+h2{font-family:Georgia,"Songti SC",serif;font-size:clamp(28px,4vw,38px);margin:10px 0 8px}
+.sec-sub{color:var(--mut);margin-bottom:30px}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:680px){.works{grid-template-columns:1fr}}
+.work{display:block;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;text-decoration:none;color:var(--ink);transition:.25s}
+.work:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(120,90,60,.14);border-color:#dcc7a8}
+.work .arrow{float:right;color:var(--acc);font-size:20px}
+.work b{font-size:21px;display:block;margin-bottom:8px}
+.work p{color:var(--mut);font-size:15px;line-height:1.8}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{font-size:12.5px;background:var(--chip);color:#7a5c3e;padding:3px 12px;border-radius:999px}
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:34px;display:grid;gap:34px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-42px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl .yr{color:var(--acc);font-weight:700;font-size:14px;letter-spacing:.1em}
+.tl b{font-size:19px;display:block;margin:4px 0}
+.tl p{color:var(--mut);max-width:640px}
+.quote{font-family:Georgia,"Songti SC",serif;font-size:clamp(24px,3.6vw,34px);line-height:1.6;font-weight:700;max-width:780px}
+.stats{display:flex;gap:52px;flex-wrap:wrap;margin-top:40px}
+.stats b{font-size:38px;display:block;font-family:Georgia,serif}
+.stats span{color:var(--mut);font-size:14px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;padding-bottom:70px}
+@media(max-width:680px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.vcard.wide{grid-column:1/-1}
+.vcard video{width:100%;display:block;object-fit:contain;background:#000;aspect-ratio:9/16}
+.vcard.wide video{aspect-ratio:16/9}
+.meta{padding:20px 22px 24px}.meta b{font-size:18px}.meta p{color:var(--mut);font-size:14.5px;margin-top:6px;line-height:1.8}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 30px}
+.filters button{cursor:pointer;background:var(--paper);color:var(--mut);border:1px solid var(--line);padding:9px 22px;border-radius:999px;font-size:15px;font-family:inherit;transition:.2s}
 .filters button:hover{color:var(--ink)}
-.filters button.on{background:var(--pink);color:#231416;border-color:var(--pink);font-weight:600}
-.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;padding-bottom:90px}
-.ncard{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;transition:.3s}
-.ncard:hover{transform:translateY(-4px);border-color:#453832}
+.filters button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;padding-bottom:80px}
+.ncard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;transition:.25s}
+.ncard:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(120,90,60,.13)}
 .ncard .top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{font-size:12px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
-.chip.sec{color:var(--pink);border-color:#4a3238}
-.chip.hot{color:#231416;background:var(--peach);border-color:var(--peach);font-weight:600}
+.ncard .chip{padding:3px 12px;font-size:12.5px}
+.ncard .chip.sec{color:var(--acc);font-weight:600}
+.ncard .chip.hot{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 .ncard h3{font-size:19px;line-height:1.55;margin-bottom:12px}
-.ncard .sum{color:var(--mut);font-size:14.5px;line-height:1.85}
-.ncard .imp{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(255,183,197,.07);color:#e8d5cd;font-size:14px;line-height:1.8}
-.ncard .imp b{color:var(--pink)}
+.ncard .sum{color:#5d4f40;font-size:14.5px;line-height:1.85}
+.ncard .imp{margin-top:16px;padding:14px 16px;border-radius:14px;background:#f7ecdd;color:#5d4a33;font-size:14px;line-height:1.8}
+.ncard .imp b{color:var(--acc)}
 .ncard .foot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ncard .src{color:var(--mut);font-size:13px}
-.ncard a.read{color:var(--pink);text-decoration:none;font-size:14px;white-space:nowrap}
-.ncard a.read:hover{text-decoration:underline}
-.updated{color:var(--mut);font-size:14px;margin-bottom:6px}
-</style></head>
-<body><div class="glow"></div><nav><a class="logo" href="index.html">Koh</a><a href="index.html">首页</a><a href="videos.html">视频创作</a><a class="on" href="news.html">AI 资讯</a><a href="about.html">关于</a></nav>
+.ncard a.read{color:var(--acc);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.updated{color:var(--mut);font-size:14px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:44px 0 54px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+footer b{color:var(--ink);font-size:19px}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s}.reveal.on{opacity:1;transform:none}
+</style></head><body>
+<nav><div class="in"><a class="logo" href="index.html">Koh<span>.</span></a><div class="links"><a class="" href="index.html">首页</a><a class="" href="videos.html">视频创作</a><a class="on" href="news.html">AI 资讯</a><a class="" href="about.html">关于</a></div></div></nav>
 <div class="wrap">
-<header><div class="eyebrow"><i></i>02 / AI NEWS</div>
-<h1>每日 <span class="grad">AI 资讯</span></h1>
-<p class="sub">按我的 AI 情报站划分：每日资讯、额度重置、待发布雷达、Harness 工程。每张卡片说清谁做了什么、意味着什么，关键资讯附原文链接。</p>
-<p class="updated">数据更新于 2026-12-24 · 来源分官方一手 / 权威媒体 / 转载线索，转载未官宣的会标明</p></header>
+<header><div class="kicker">02 / AI NEWS</div><h1>每日 <em>AI 资讯</em></h1>
+<p class="lead">按我的 AI 情报站划分：每日资讯、额度重置、待发布雷达、Harness 工程。每张卡片说清谁做了什么、意味着什么，关键资讯附原文链接。</p>
+<p class="updated">数据更新于 2026-12-24 · 来源分官方一手 / 权威媒体 / 转载线索，转载未官宣的会标明 · 来源分官方一手 / 权威媒体 / 转载线索，转载未官宣的会标明</p></header>
 <div class="filters"><button class="on" data-f="all">全部</button><button data-f="news">每日资讯</button><button data-f="reset">额度重置</button><button data-f="radar">待发布雷达</button><button data-f="harness">Harness 工程</button></div>
 <div class="news-grid"><article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">Cloudflare、Amazon</span><span class="chip">转载线索</span></div>
 <h3>日报汇总称Cloudflare与Amazon借vLLM提升推理效率，首字等待时间降51.9%、另一方案提速16%</h3><p class="sum">覆盖2026年12月23日约08:00至12月24日约08:00的AI日报汇总称，Cloudflare Workers AI团队披露已在生产环境基于vLLM（运行大模型推理的软件框架）落地TEPD四阶段分离方案，TTFT（从发出请求到收到第一个生成片段的等待时间）降低51.9%。同一汇总还称Amazon Ergo以稀疏激活提速16%，但片段未说清TEPD、Ergo的具体构成及提速的对照基线。该消息来自日报汇总，未经官方确认。</p><div class="imp"><b>意味着什么：</b>若数字属实，生产环境中的首字等待和推理速度改善可直接降低在线AI服务的响应延迟与算力成本。使用者应等待Cloudflare与Amazon官方披露测试条件后，再评估迁移价值。</div>
@@ -218,9 +225,7 @@ footer b{color:var(--ink);font-size:20px}
 <article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">Daily D4 Digest</span><span class="chip">转载线索</span></div>
 <h3>转载汇总称Claude Code审批拒绝文本中88%引入了新要求</h3><p class="sum">Daily D4 Digest汇总称，一项关于Claude Code自动审批模式的研究发现，权限提示实际上承担了隐性规格说明的作用，自动化后会使88%此前未明说的要求脱离回路。该汇总还称，88%的开发者拒绝文本引入了新要求，并建议把审批界面当作规格渠道来审计。片段未说明研究样本与方法，且该说法未经官方确认。</p><div class="imp"><b>意味着什么：</b>多组学售后Harness不应只记录批准或拒绝结论，还应把客户经理、分析人员在工单审批时补充的阈值、样本排除和交付格式要求结构化回填到验收清单；自动放行前要检查这些隐性要求是否已被质控门覆盖。</div>
 <div class="foot"><span class="src"> chronograph.rosenlidholm.se</span><a class="read" href="https://chronograph.rosenlidholm.se/digest/2026-12/2026-12-23" target="_blank" rel="noopener">读原文 ↗</a></div></article></div>
-<footer><div><b>Koh</b><br>westfaq.online</div><div>© 2026 Koh · 把想法做成东西</div></footer></div>
-<script>
-document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-const f=b.dataset.f;document.querySelectorAll('.ncard').forEach(c=>c.style.display=(f==='all'||c.dataset.sec===f)?'':'none');});
-</script></body></html>
+<script>document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('.ncard').forEach(c=>c.style.display=(f==='all'||c.dataset.sec===f)?'':'none');});</script>
+<footer><div><b>Koh</b><br>westfaq.online</div><div>© 2026 Koh · 在作品的荒原，野蛮生长</div></footer></div>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+</body></html>
