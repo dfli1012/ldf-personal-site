@@ -1,51 +1,105 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Koh 的作品 · 视频创作与小工具</title>
+<title>Koh — 把想法做成东西</title>
 <meta name="description" content="Koh 的个人作品站：一二布布 AI 创作视频与好玩的小工具。">
 <style>
-:root{--bg:#fff8f1;--ink:#3d2c29;--mut:#8a7168;--pink:#f6c9c0;--deep:#c96f5a;--card:#fff;--line:#f0ddd2}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 28px;text-align:center}
-.eyebrow{letter-spacing:.35em;font-size:12px;color:var(--deep)}
-h1{font-size:clamp(34px,6vw,56px);margin:14px 0 10px}
-.sub{color:var(--mut);font-size:17px;line-height:1.7;max-width:640px;margin:0 auto}
-nav{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;padding:8px 18px;border-radius:999px;font-size:14px}
-section{padding:34px 0}
-h2{font-size:26px;margin:0 0 6px}.hint{color:var(--mut);margin:0 0 20px}
-.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}@media(max-width:640px){.videos{grid-template-columns:1fr}}.wide{grid-column:1/-1}.wide video{aspect-ratio:16/9!important}
-.vcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#f3e4da}
-.vcard .t{padding:14px 16px}.vcard b{font-size:16px}.vcard p{color:var(--mut);font-size:14px;line-height:1.6;margin:6px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.tag{display:inline-block;background:#fbe9e2;color:var(--deep);font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
-.pcard b{font-size:17px;display:block}.pcard p{color:var(--mut);font-size:14px;line-height:1.7;margin:8px 0 0}
-.about{background:linear-gradient(135deg,#fbe9e2,#fff);border:1px solid var(--line);border-radius:22px;padding:28px;line-height:1.9}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:36px 0 48px}
-@media(prefers-color-scheme:dark){:root{--bg:#1d1714;--ink:#f3e7df;--mut:#b79c90;--card:#2a211d;--line:#3d2f29}.about{background:linear-gradient(135deg,#33241f,#241b17)}nav a{background:#2a211d}}
-</style></head><body><div class="wrap">
-<header><div class="eyebrow">KOH · WORKS</div><h1>把想法做成东西</h1>
-<p class="sub">这里放我的作品：一二布布的 AI 视频实验，和一些好玩的小工具。</p>
-<nav><a href="#create">创作</a><a href="#tools">小工具</a><a href="#about">关于</a></nav></header>
-
-<section id="create"><h2>创作 · 一二布布</h2><p class="hint">极简麻薯脸，严格原版。点开即可播放。</p>
-<div class="videos">
-<div class="vcard"><video src="assets/sofa-orbit.mp4" poster="assets/sofa-orbit.jpg" controls playsinline preload="metadata"></video><div class="t"><b>蓝色沙发轨道转场</b><p>复刻爆火 Sofa Orbit 换装：镜头绕沙发垂直轨道飞行，俯拍、翻转、遮挡藏换装，再升回俯拍。</p></div></div>
-<div class="vcard"><video src="assets/dinner.mp4" poster="assets/dinner.jpg" controls playsinline preload="metadata"></video><div class="t"><b>餐厅大餐</b><p>遮眼转场进餐厅，一二布布的 14 秒真动画。</p></div></div>
-<div class="vcard"><video src="assets/wogu.mp4" poster="assets/wogu.jpg" controls playsinline preload="metadata"></video><div class="t"><b>握固 90 秒</b><p>代码动画：三段节奏共 100 次握紧放开，一二布布随松握同步变化，滑块碰底变绿。</p></div></div>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0e0c0b;--panel:#171312;--ink:#f5ece4;--mut:#a8988c;--pink:#ffb7c5;--peach:#ffc9a3;--blue:#a8c8ec;--line:#2a2320}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+::selection{background:var(--pink);color:#231416}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 400px at 15% 0%,rgba(255,183,197,.14),transparent 60%),radial-gradient(700px 500px at 90% 20%,rgba(168,200,236,.12),transparent 60%),radial-gradient(500px 400px at 50% 100%,rgba(255,201,163,.10),transparent 60%)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(23,19,18,.72);backdrop-filter:blur(14px);border:1px solid var(--line)}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:8px 18px;border-radius:999px;transition:.25s}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+nav a.logo{color:var(--ink);font-weight:700}
+header{padding:170px 0 70px;text-align:left}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.3em;color:var(--pink);border:1px solid var(--line);padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.03)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#7ee2a8;display:block;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(52px,9vw,118px);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:34px 0 24px}
+h1 .grad{background:linear-gradient(92deg,var(--pink),var(--peach) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(16px,2.2vw,20px);color:var(--mut);line-height:1.8;max-width:620px}
+.stats{display:flex;gap:44px;margin-top:48px;flex-wrap:wrap}
+.stats b{font-size:32px;display:block}
+.stats span{color:var(--mut);font-size:13px}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;overflow:hidden;white-space:nowrap;color:var(--mut);font-size:15px;letter-spacing:.2em}
+.marquee div{display:inline-block;animation:scroll 26s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:90px 0 10px}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:36px}
+.sec-head .no{color:var(--pink);font-size:14px;letter-spacing:.2em}
+h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+.sec-head p{color:var(--mut)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);border-color:#453832}
+.card video{width:100%;display:block;object-fit:cover;background:#241c19}
+.c-sofa{grid-column:span 5}.c-sofa video{aspect-ratio:9/13}
+.c-dinner{grid-column:span 7}.c-dinner video{aspect-ratio:16/10.4}
+.c-wogu{grid-column:span 5}.c-wogu video{aspect-ratio:9/13}
+.c-note{grid-column:span 7;padding:38px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#2a1d22,#171312 60%)}
+.c-note h3{font-size:28px;line-height:1.45;margin-bottom:14px}
+.c-note p{color:var(--mut);line-height:1.85}
+.meta{padding:20px 22px 24px}
+.meta b{font-size:18px}
+.meta p{color:var(--mut);font-size:14px;line-height:1.7;margin-top:6px}
+.tag{display:inline-block;font-size:12px;color:var(--pink);border:1px solid #4a3238;padding:3px 11px;border-radius:999px;margin-bottom:10px}
+@media(max-width:760px){.c-sofa,.c-dinner,.c-wogu,.c-note{grid-column:span 12}.c-sofa video,.c-wogu video{aspect-ratio:9/12}}
+.tools{border-top:1px solid var(--line)}
+.tool{display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--line);transition:.25s}
+.tool:hover{background:rgba(255,255,255,.025);padding-left:22px}
+.tool .idx{color:var(--mut);font-size:14px}
+.tool b{font-size:22px;display:block;margin-bottom:6px}
+.tool p{color:var(--mut);line-height:1.7;font-size:15px;max-width:640px}
+.tool .arr{font-size:26px;color:var(--pink)}
+.about{margin:90px 0 0;padding:56px;border-radius:30px;background:linear-gradient(135deg,#2a1d22,#141110 65%);border:1px solid var(--line)}
+.about h2{margin-bottom:18px}
+.about p{color:var(--mut);line-height:2;font-size:17px;max-width:760px}
+.about .big{color:var(--ink);font-size:clamp(22px,3.4vw,32px);line-height:1.55;font-weight:700;margin-bottom:20px}
+footer{padding:70px 0 54px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+footer b{color:var(--ink);font-size:20px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+</style></head><body><div class="glow"></div>
+<nav><a class="logo" href="#">Koh</a><a href="#create">创作</a><a href="#tools">小工具</a><a href="#about">关于</a></nav>
+<div class="wrap">
+<header>
+<div class="eyebrow"><i></i>PERSONAL WORKS</div>
+<h1>把想法<br><span class="grad">做成东西。</span></h1>
+<p class="sub">这里是我的作品陈列：一二布布的 AI 视频实验，和一些做着玩的小工具。没有简历，没有汇报，只有做出来的东西。</p>
+<div class="stats"><div><b>3</b><span>主推视频</span></div><div><b>100</b><span>握固次数</span></div><div><b>0</b><span>工作项目</span></div></div>
+</header>
+</div>
+<div class="marquee"><div>一二布布 · AI 视频 · 代码动画 · 小工具 · 极简麻薯脸 · 严格原版 · 一二布布 · AI 视频 · 代码动画 · 小工具 · 极简麻薯脸 · 严格原版 ·&nbsp;</div></div>
+<div class="wrap">
+<section id="create">
+<div class="sec-head"><span class="no">01</span><h2>创作</h2><p>点开即可播放</p></div>
+<div class="bento">
+<div class="card c-sofa reveal"><video src="assets/sofa-orbit.mp4" poster="assets/sofa-orbit.jpg" controls playsinline preload="metadata"></video><div class="meta"><span class="tag">轨道转场</span><b>蓝色沙发换装</b><p>复刻爆火 Sofa Orbit：镜头绕沙发垂直轨道飞行，俯拍、翻转、落到沙发背后藏换装，再升回俯拍。</p></div></div>
+<div class="card c-dinner reveal"><video src="assets/dinner.mp4" poster="assets/dinner.jpg" controls playsinline preload="metadata"></video><div class="meta"><span class="tag">真动画</span><b>餐厅大餐</b><p>布布合上电脑、遮眼转场，把一二带去吃大餐。14 秒，严格无鼻子麻薯脸。</p></div></div>
+<div class="card c-note reveal"><h3>脸要准，<br>声音不对宁可静音。</h3><p>一二和布布全程极简麻薯脸：无鼻子、无口鼻凸起，只有低位黑豆眼、两眼正中的小嘴和圆腮红。每一幕先建参考集、基于现有图生成，跑偏就弃用重生。</p></div>
+<div class="card c-wogu reveal"><video src="assets/wogu.mp4" poster="assets/wogu.jpg" controls playsinline preload="metadata"></video><div class="meta"><span class="tag">代码动画</span><b>握固 90 秒</b><p>三段节奏共 100 次握紧放开，一二布布随松握同步变化，滑块碰底变绿。</p></div></div>
+</div>
+</section>
+<section id="tools">
+<div class="sec-head"><span class="no">02</span><h2>小工具</h2><p>做着玩的，持续更新</p></div>
+<div class="tools">
+<div class="tool reveal"><span class="idx">/ 01</span><div><b>AI 情报站</b><p>AI 资讯、订阅额度重置信号、待发布模型雷达与 Harness 工程动态，分板块浏览，每小时更新。</p></div><span class="arr">↗</span></div>
+<div class="tool reveal"><span class="idx">/ 02</span><div><b>GitHub 每日榜单</b><p>飙升、日、周、月、新星、总榜六榜，官方 Trending 与公开 API 的真实数字，每小时刷新。</p></div><span class="arr">↗</span></div>
+<div class="tool reveal"><span class="idx">/ 03</span><div><b>尺度推镜</b><p>从红杉林一路推到镁原子，15 秒六层尺度，代码构建的连续缩放实验。</p></div><span class="arr">↗</span></div>
+</div>
+</section>
+<section id="about"><div class="about reveal">
+<h2>关于 Koh</h2>
+<p class="big">新工具先装上跑一遍，<br>失败记下来避坑。</p>
+<p>喜欢把想法做成能看、能玩的东西：AI 视频、代码动画、小工具。期待 AI 成为第二大脑，而作品是最诚实的进度条。</p>
 </div></section>
-
-<section id="tools"><h2>小工具</h2><p class="hint">做着玩的，持续更新中。</p>
-<div class="grid">
-<div class="pcard"><span class="tag">每小时更新</span><b>AI 情报站</b><p>AI 资讯、订阅额度重置信号、待发布模型雷达与 Harness 工程动态，分板块浏览。</p></div>
-<div class="pcard"><span class="tag">每小时刷新</span><b>GitHub 每日榜单</b><p>飙升 / 日 / 周 / 月 / 新星 / 总榜六榜，官方 Trending 与公开 API 真实数字。</p></div>
-<div class="pcard"><span class="tag">代码动画</span><b>尺度推镜</b><p>从红杉林一路推到镁原子，15 秒六层尺度，代码构建的连续缩放实验。</p></div>
-</div></section>
-
-<section id="about"><div class="about"><h2>关于 Koh</h2>
-<p>喜欢把想法做成能看、能玩的东西：AI 视频、代码动画、小工具。新工具先装上跑一遍，失败记下来避坑。</p>
-<p>信条很简单：先做出能看的东西，再谈好不好。</p></div></section>
-<footer>© 2026 Koh · westfaq.online</footer>
-</div></body></html>
+<footer><div><b>Koh</b><br>westfaq.online</div><div>© 2026 Koh · 把想法做成东西</div></footer>
+</div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>
