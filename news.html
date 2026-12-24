@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 资讯 · Koh</title><meta name="description" content="每日重要 AI 资讯：每日资讯、额度重置、待发布雷达、Harness 工程。"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0e0c0b;--panel:#171312;--ink:#f5ece4;--mut:#a8988c;--pink:#ffb7c5;--peach:#ffc9a3;--blue:#a8c8ec;--line:#2a2320}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+::selection{background:var(--pink);color:#231416}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 400px at 15% 0%,rgba(255,183,197,.14),transparent 60%),radial-gradient(700px 500px at 90% 20%,rgba(168,200,236,.12),transparent 60%)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(23,19,18,.72);backdrop-filter:blur(14px);border:1px solid var(--line)}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:8px 18px;border-radius:999px;transition:.25s;white-space:nowrap}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}nav a.logo{color:var(--ink);font-weight:700}nav a.on{color:#231416;background:var(--pink);font-weight:600}
+header{padding:160px 0 60px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.3em;color:var(--pink);border:1px solid var(--line);padding:8px 16px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#7ee2a8;display:block;animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(48px,8.5vw,104px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:32px 0 22px}
+h1 .grad{background:linear-gradient(92deg,var(--pink),var(--peach) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(16px,2.2vw,20px);color:var(--mut);line-height:1.8;max-width:620px}
+.stats{display:flex;gap:44px;margin-top:46px;flex-wrap:wrap}.stats b{font-size:32px;display:block}.stats span{color:var(--mut);font-size:13px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 0 90px}
+@media(max-width:820px){.cats{grid-template-columns:1fr}}
+.cat{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:34px;transition:.3s;position:relative;overflow:hidden}
+.cat:hover{transform:translateY(-5px);border-color:#453832}
+.cat .no{color:var(--pink);font-size:13px;letter-spacing:.25em}
+.cat h2{font-size:32px;margin:16px 0 10px}.cat p{color:var(--mut);line-height:1.8;font-size:15px}
+.cat .go{margin-top:26px;color:var(--pink);font-size:15px}
+.cat::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,197,.22),transparent 70%)}
+.cat:nth-child(2)::after{background:radial-gradient(circle,rgba(168,200,236,.22),transparent 70%)}
+.cat:nth-child(3)::after{background:radial-gradient(circle,rgba(255,201,163,.22),transparent 70%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding-bottom:90px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#453832}
+.card video{width:100%;display:block;object-fit:cover;background:#241c19;aspect-ratio:9/12}
+.card.wide video{aspect-ratio:16/9}
+.meta{padding:20px 22px 24px}.meta b{font-size:18px}.meta p{color:var(--mut);font-size:14px;line-height:1.7;margin-top:6px}
+.tag{display:inline-block;font-size:12px;color:var(--pink);border:1px solid #4a3238;padding:3px 11px;border-radius:999px;margin-bottom:10px}
+.tools{border-top:1px solid var(--line);margin-bottom:90px}
+.tool{display:grid;grid-template-columns:70px 1fr auto;gap:20px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--line);transition:.25s}
+.tool:hover{background:rgba(255,255,255,.025);padding-left:22px}
+.tool .idx{color:var(--mut);font-size:14px}.tool b{font-size:22px;display:block;margin-bottom:6px}
+.tool p{color:var(--mut);line-height:1.7;font-size:15px;max-width:640px}.tool .arr{font-size:26px;color:var(--pink)}
+.about{padding:56px;border-radius:30px;background:linear-gradient(135deg,#2a1d22,#141110 65%);border:1px solid var(--line);margin-bottom:90px}
+.about p{color:var(--mut);line-height:2;font-size:17px;max-width:760px}
+.about .big{color:var(--ink);font-size:clamp(24px,3.6vw,36px);line-height:1.55;font-weight:700;margin-bottom:22px}
+footer{padding:40px 0 54px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer b{color:var(--ink);font-size:20px}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.on{opacity:1;transform:none}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 34px}
+.filters button{cursor:pointer;background:transparent;color:var(--mut);border:1px solid var(--line);padding:10px 22px;border-radius:999px;font-size:15px;transition:.25s;font-family:inherit}
+.filters button:hover{color:var(--ink)}
+.filters button.on{background:var(--pink);color:#231416;border-color:var(--pink);font-weight:600}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;padding-bottom:90px}
+.ncard{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;transition:.3s}
+.ncard:hover{transform:translateY(-4px);border-color:#453832}
+.ncard .top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font-size:12px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.chip.sec{color:var(--pink);border-color:#4a3238}
+.chip.hot{color:#231416;background:var(--peach);border-color:var(--peach);font-weight:600}
+.ncard h3{font-size:19px;line-height:1.55;margin-bottom:12px}
+.ncard .sum{color:var(--mut);font-size:14.5px;line-height:1.85}
+.ncard .imp{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(255,183,197,.07);color:#e8d5cd;font-size:14px;line-height:1.8}
+.ncard .imp b{color:var(--pink)}
+.ncard .foot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ncard .src{color:var(--mut);font-size:13px}
+.ncard a.read{color:var(--pink);text-decoration:none;font-size:14px;white-space:nowrap}
+.ncard a.read:hover{text-decoration:underline}
+.updated{color:var(--mut);font-size:14px;margin-bottom:6px}
+</style></head>
+<body><div class="glow"></div><nav><a class="logo" href="index.html">Koh</a><a href="index.html">首页</a><a href="videos.html">视频创作</a><a class="on" href="news.html">AI 资讯</a><a href="about.html">关于</a></nav>
+<div class="wrap">
+<header><div class="eyebrow"><i></i>02 / AI NEWS</div>
+<h1>每日 <span class="grad">AI 资讯</span></h1>
+<p class="sub">按我的 AI 情报站划分：每日资讯、额度重置、待发布雷达、Harness 工程。每张卡片说清谁做了什么、意味着什么，关键资讯附原文链接。</p>
+<p class="updated">数据更新于 2026-12-24 · 来源分官方一手 / 权威媒体 / 转载线索，转载未官宣的会标明</p></header>
+<div class="filters"><button class="on" data-f="all">全部</button><button data-f="news">每日资讯</button><button data-f="reset">额度重置</button><button data-f="radar">待发布雷达</button><button data-f="harness">Harness 工程</button></div>
+<div class="news-grid"><article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">Cloudflare、Amazon</span><span class="chip">转载线索</span></div>
+<h3>日报汇总称Cloudflare与Amazon借vLLM提升推理效率，首字等待时间降51.9%、另一方案提速16%</h3><p class="sum">覆盖2026年12月23日约08:00至12月24日约08:00的AI日报汇总称，Cloudflare Workers AI团队披露已在生产环境基于vLLM（运行大模型推理的软件框架）落地TEPD四阶段分离方案，TTFT（从发出请求到收到第一个生成片段的等待时间）降低51.9%。同一汇总还称Amazon Ergo以稀疏激活提速16%，但片段未说清TEPD、Ergo的具体构成及提速的对照基线。该消息来自日报汇总，未经官方确认。</p><div class="imp"><b>意味着什么：</b>若数字属实，生产环境中的首字等待和推理速度改善可直接降低在线AI服务的响应延迟与算力成本。使用者应等待Cloudflare与Amazon官方披露测试条件后，再评估迁移价值。</div>
+<div class="foot"><span class="src">2026-12-24 xnews.0xenzyme.dev</span><a class="read" href="https://xnews.0xenzyme.dev/Daily/2026-12-24-x-ai-daily/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip">Google</span><span class="chip">转载线索</span></div>
+<h3>日报汇总称 Google Creative Lab 开源 GemJam，提供 8 个音乐与浏览器音频技能</h3><p class="sum">来自日报汇总、未经官方确认：Google Creative Lab 开源 GemJam，片段称其包含 8 个技能，用于教 AI 智能体乐理与浏览器音频。片段未说清这 8 个技能的具体清单、获取方式和适用平台。</p><div class="imp"><b>意味着什么：</b>这为智能体处理音乐与浏览器音频提供了现成技能包，但实际可用范围仍需看后续完整资料。</div>
+<div class="foot"><span class="src">2026-12-24 news.aicjh.cn</span><a class="read" href="https://news.aicjh.cn/daily/2026-12-24" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">商汤科技</span><span class="chip">转载线索</span></div>
+<h3>日报汇总称商汤发布 SenseNova Decision 4B 开源全模态决策与定位模型</h3><p class="sum">来自日报汇总、未经官方确认：商汤科技发布轻量级开源全模态决策与定位模型 SenseNova Decision 4B，主打毫秒级响应、开放语义分类与目标检测，支持最长 256K 上下文。片段称其在 Decision Index 0.4.1 中综合得分 77.41，并同步开源 16-bit 与 8-bit 量化版本，其中 8-bit 版本需 6.2GB 显存即可在消费级显卡本地部署。</p><div class="imp"><b>意味着什么：</b>低显存版本降低了本地部署门槛，可能更适合需要在设备端快速做视觉判断的场景。</div>
+<div class="foot"><span class="src">2026-12-24 news.aicjh.cn</span><a class="read" href="https://news.aicjh.cn/daily/2026-12-24" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">Kimi（月之暗面）</span><span class="chip">转载线索</span></div>
+<h3>日报汇总称 Kimi 取消老套餐周额度限制并为全体订阅用户重置一周额度</h3><p class="sum">来自日报汇总、未经官方确认：月之暗面发布《关于套餐额度调整的说明》，取消 Kimi 老订阅套餐的周额度限制，并对所有订阅用户统一重置一周额度。片段只提到新老用户回退月额度的相关安排，未说清完整规则和生效细节。</p><div class="imp"><b>意味着什么：</b>老套餐用户短期可用额度增加，订阅限制也趋于统一；具体回退规则仍需等待完整说明确认。</div>
+<div class="foot"><span class="src">2026-12-24 news.aicjh.cn</span><a class="read" href="https://news.aicjh.cn/en/daily/2026-12-24" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">智谱</span><span class="chip">转载线索</span></div>
+<h3>日报汇总称智谱开放 GLM-5.4 权重，采用循环复用网络层的架构</h3><p class="sum">来自日报汇总、未经官方确认：智谱在 Hugging Face 与魔搭社区开放旗舰模型 GLM-5.4 权重，片段称其物理存储 78 层、256 个路由专家中每 Token 激活 8 个，并支持 1M 上下文。Loop Transformer（循环复用部分网络层来增加计算深度）将中间 28 层权重循环复用，官方口径称智能水平可对标 2T–3T 参数规模模型，并已支持 vLLM、SGLang 等部署。许可允许个人与中小团队免费商用，但运营 MaaS（模型即服务，即通过接口对外卖模型能力）且连续 12 个月累计营收超过 10 亿美元者，商用前须通过 Z.AI 安全审查。</p><div class="imp"><b>意味着什么：</b>自托管团队可能用较少的显存占用换取更深的计算，但大型云厂商接入前需先评估许可审查要求。</div>
+<div class="foot"><span class="src">2026-12-24 xnews.0xenzyme.dev</span><a class="read" href="https://xnews.0xenzyme.dev/Daily/2026-12-24-x-ai-daily/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">Google、通用汽车</span><span class="chip">转载线索</span></div>
+<h3>日报汇总称Google与通用汽车推出支持离线使用的Gemini车载助手</h3><p class="sum">12月23日的AI日报汇总称，Google与通用汽车（GM）推出了由Gemini驱动的车载助手，即装在汽车中供驾乘人员使用的AI助手，并支持离线使用。片段未说明适用车型、上线范围和离线功能的具体细节，该消息来自转载汇总，未经官方确认。</p><div class="imp"><b>意味着什么：</b>若消息属实，AI助手正进一步进入汽车场景，离线能力也可能减少其对网络连接的依赖。</div>
+<div class="foot"><span class="src"> ainetwork.primesphereholdings.com</span><a class="read" href="https://ainetwork.primesphereholdings.com/brief/2026-12-23" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">OpenAI</span><span class="chip">转载线索</span></div>
+<h3>日报汇总称OpenAI公开9至11月共41次中断情况</h3><p class="sum">本条来自覆盖2026年12月22日至12月23日凌晨的日报汇总，未经官方确认。汇总称，OpenAI公开了2026年9月至11月共41次中断的情况。片段未说清中断涉及哪些服务、每次持续多久以及具体原因。</p><div class="imp"><b>意味着什么：</b>这意味着OpenAI的服务可靠性问题被量化公开，使用者把关键工作依赖其服务时，需要把中断频率纳入备份与降级方案。片段未给出中断原因，不能据此判断后续是否会改善。</div>
+<div class="foot"><span class="src">2026-12-23 myoungsoo7.github.io</span><a class="read" href="https://myoungsoo7.github.io/2026/12/23/daily-ai-k8s-briefing/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">Vercel</span><span class="chip">转载线索</span></div>
+<h3>Vercel已移除skills.sh上9100个恶意技能</h3><p class="sum">覆盖12月22日至23日凌晨的日报汇总称，Vercel已移除skills.sh上的9100个恶意技能。技能指可供AI智能体调用的预置能力包，恶意技能可能被用于不当操作；片段未说清移除的具体时间、判定标准和受影响用户，该消息未经官方确认。</p><div class="imp"><b>意味着什么：</b>这说明智能体技能市场需要持续清理和审核，使用者安装第三方技能前应核查来源与权限。较大的处置规模也提示，供应链风险已成为智能体落地的重要约束。</div>
+<div class="foot"><span class="src">2026-12-23 myoungsoo7.github.io</span><a class="read" href="https://myoungsoo7.github.io/2026/12/23/daily-ai-k8s-briefing/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">Ivanti</span><span class="chip">转载线索</span></div>
+<h3>Ivanti在AI驱动攻击后下线整个ITSM云服务</h3><p class="sum">覆盖12月22日至23日凌晨的日报汇总称，Ivanti在一次AI驱动攻击后下线了整个ITSM云服务，片段将该攻击标注为ARTEX。ITSM指IT服务管理，即企业处理IT工单和服务流程的系统；片段未说清攻击方式、受影响客户和恢复时间，该消息未经官方确认。</p><div class="imp"><b>意味着什么：</b>若属实，这显示AI驱动攻击已可能迫使企业级云服务整体停摆，客户需关注服务可用性和数据安全。后续应以Ivanti官方说明确认影响范围与恢复进度。</div>
+<div class="foot"><span class="src">2026-12-23 myoungsoo7.github.io</span><a class="read" href="https://myoungsoo7.github.io/2026/12/23/daily-ai-k8s-briefing/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">ServiceNow</span><span class="chip">转载线索</span></div>
+<h3>CISA将ServiceNow AI Platform相关CVSS 10.0问题加入KEV目录</h3><p class="sum">覆盖12月22日至23日凌晨的日报汇总称，CISA已将ServiceNow AI Platform相关问题加入KEV目录，片段标注其CVSS评分为10.0。KEV是已知被利用漏洞目录，CVSS是漏洞严重程度评分、10.0为满分；片段未说清漏洞编号、影响版本和实际利用情况，该消息未经官方确认。</p><div class="imp"><b>意味着什么：</b>若属实，使用ServiceNow AI Platform的组织应优先核查自身版本与官方修复指引。满分评分意味着处置优先级很高，但具体风险仍需以官方披露为准。</div>
+<div class="foot"><span class="src">2026-12-23 myoungsoo7.github.io</span><a class="read" href="https://myoungsoo7.github.io/2026/12/23/daily-ai-k8s-briefing/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip">Intellect-4</span><span class="chip">转载线索</span></div>
+<h3>Intellect-4于12月22日完整开源，可编写代码并委派子任务</h3><p class="sum">转载日报称，12月22日发布的Intellect-4把能编写代码、委派子任务和持续解决复杂问题的AI智能体完整开源；委派子任务指把工作拆给其他智能体处理。片段未说明发布方、许可方式、模型参数或下载入口。该消息来自转载线索，未经官方确认。</p><div class="imp"><b>意味着什么：</b>完整开源的智能体便于开发者检查实现并自行部署，但片段信息不足以判断其成熟度和可用性。采用前需核实官方仓库、许可与安全边界。</div>
+<div class="foot"><span class="src">2026-12-22 hi.superai.sbs</span><a class="read" href="https://hi.superai.sbs/daily/2026-12-23/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip">千问（阿里）</span><span class="chip">转载线索</span></div>
+<h3>阿里千问发布Qwen Code 0.31.0，扩展托管会话与恢复能力</h3><p class="sum">转载日报称，Qwen Code 0.31.0于12月22日发布，扩展了托管会话与恢复能力；托管会话可理解为由平台保存的任务会话，恢复能力指中断后继续原任务。片段未说明具体使用方式、适用套餐或更多更新细节。该消息来自转载线索，未经官方确认。</p><div class="imp"><b>意味着什么：</b>编程工具的会话保存与恢复关系到长任务中断后能否接续，减少重复交代上下文的成本。实际效果需等官方更新说明并在真实项目中验证。</div>
+<div class="foot"><span class="src">2026-12-22 hi.superai.sbs</span><a class="read" href="https://hi.superai.sbs/daily/2026-12-23/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip hot">重要</span><span class="chip">Gemini</span><span class="chip">信号未官宣</span><span class="chip">转载线索</span></div>
+<h3>Antigravity预埋圣诞节日重置卡，官方未公告</h3><p class="sum">多名开发者拆解12月22日发布的Antigravity桌面版2.43.0安装包，发现界面代码新增圣诞帽卡片和节日重置（把已用额度恢复）提示，文案包括“Holiday reset, on us”和“Your Gemini usage limit has been reset...”。片段称传闻中的12月25日并未在代码中写死，中文语言包仅提到假期详情持续至1月1日，触发日期未定，且未经官方确认。片段还指出，手动额度重置接口此前已在11月底的命令行版出现，并非2.43.0新增。</p><div class="imp"><b>意味着什么：</b>这只是指向假期可能全员重置的未官宣信号，不能当作已经排期的福利提前透支额度。用户应等待官方公告或额度实际到账后，再调整使用计划。</div>
+<div class="foot"><span class="src">圣诞期间（未官宣） coincamps.ai</span><a class="read" href="https://coincamps.ai/flash/e384367" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip hot">重要</span><span class="chip">Gemini</span><span class="chip">无新重置</span><span class="chip">转载线索</span></div>
+<h3>Gemini暂无新重置，最新一次仍是2026-12-05</h3><p class="sum">监控站以UTC 2026-12-24为口径称当天尚无已确认的Gemini重置，最新已核实重置为2026-12-05 14:05 PST，范围为全体用户，片段标注官方来源为@_mohansolo。本条依据转载监控站记录，未经官方确认。</p><div class="imp"><b>意味着什么：</b>Antigravity上的Gemini额度暂未出现新一轮全员恢复，用户应按现有额度规划用量。是否会有下一次重置，仍需等待官方负责人公告。</div>
+<div class="foot"><span class="src">2026-12-05 si-reset.com</span><a class="read" href="https://si-reset.com/gemini/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip hot">重要</span><span class="chip">Codex</span><span class="chip">无新重置</span><span class="chip">转载线索</span></div>
+<h3>Codex暂无新重置，最新一次仍是2026-12-19</h3><p class="sum">监控站称截至2026-12-23 21:40 UTC尚无新的公开重置记录，最新一次公开重置的确认时间为2026-12-19 22:21 UTC，范围为付费用户。片段同时称下一次公开重置时间未确认；本条依据转载监控站记录，未经官方确认。</p><div class="imp"><b>意味着什么：</b>Codex用户目前不能指望新一轮全员额度回满，仍应按个人5小时和周额度安排用量。下一次重置需等待官方负责人公告。</div>
+<div class="foot"><span class="src">2026-12-19 reset-tracker.com</span><a class="read" href="https://reset-tracker.com/codex/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip">Gemini</span><span class="chip">无新重置</span><span class="chip">转载线索</span></div>
+<h3>截至12月21日核查，Gemini/Antigravity暂无新重置宣布，最新一次仍是12月5日落地的重置</h3><p class="sum">监控页显示，Google Gemini/Antigravity目前没有正在宣布的新一轮额度重置。该页列出的最近一次重置落地时间为2026年12月5日22:05 UTC。来源没有给出下一次重置的时间。</p><div class="imp"><b>意味着什么：</b>意味着Antigravity用户暂时只能按现有Gemini额度安排使用，不能把尚未宣布的下一次重置当作确定的额度补给。</div>
+<div class="foot"><span class="src">2026-12-05 photoveil.elvenbear.com</span><a class="read" href="https://photoveil.elvenbear.com/ai-reset" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip">Codex</span><span class="chip">无新重置</span><span class="chip">转载线索</span></div>
+<h3>截至12月21日核查，Codex暂无新额度重置宣布，最新一次仍是12月19日落地的重置</h3><p class="sum">监控页显示，Codex目前没有正在宣布的新一轮额度重置；额度重置就是官方把用户已消耗的使用额度恢复。该页列出的最近一次重置落地时间为2026年12月19日22:21 UTC。来源没有给出下一次重置的时间。</p><div class="imp"><b>意味着什么：</b>意味着用户暂时不能指望靠新一轮全员重置补充额度，安排Codex任务时应以现有剩余额度为准，并等待后续官方公告。</div>
+<div class="foot"><span class="src">2026-12-19 photoveil.elvenbear.com</span><a class="read" href="https://photoveil.elvenbear.com/ai-reset" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip">Gemini</span><span class="chip">无新重置</span><span class="chip">转载线索</span></div>
+<h3>截至12月20日核查，Gemini/Antigravity暂无新重置宣布，最新一次仍是12月5日落地的重置</h3><p class="sum">追踪站 PhotoVeil 称，截至2026年12月20日核查，Google Gemini/Antigravity目前没有已宣布的新重置。该站记录的最新一次重置于2026年12月5日10:05 PM UTC落地，片段未说明覆盖范围和恢复比例。</p><div class="imp"><b>意味着什么：</b>这意味着Antigravity用户暂时不能指望新一轮Gemini额度恢复，应按当前剩余额度安排使用。片段没有给出下一次重置的时间或承诺。</div>
+<div class="foot"><span class="src">2026-12-05 photoveil.elvenbear.com</span><a class="read" href="https://photoveil.elvenbear.com/ai-reset" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip">Codex</span><span class="chip">无新重置</span><span class="chip">转载线索</span></div>
+<h3>截至12月20日核查，Codex暂无进一步额度重置宣布，最新一次仍是12月19日确认的重置</h3><p class="sum">监控站 aireset.me 称，截至2026年12月20日06:00 UTC核查，Codex没有宣布进一步的额度重置（即把已用掉的使用额度恢复的动作）。该站记录的最新一次重置确认时间为2026年12月19日22:21 UTC，片段未说明这次覆盖哪些套餐。</p><div class="imp"><b>意味着什么：</b>这意味着12月19日之后暂时没有新的官方额度恢复可期待，使用Codex时应按当前剩余额度规划。后续是否重置仍需等官方负责人公告，片段没有给出下一次时间。</div>
+<div class="foot"><span class="src">2026-12-19 aireset.me</span><a class="read" href="https://aireset.me/codex" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip hot">重要</span><span class="chip">Codex</span><span class="chip">已落地</span><span class="chip">转载线索</span></div>
+<h3>Codex 已公告额度重置确认落地，全员额度恢复至100%</h3><p class="sum">此前已公告待落地的 Codex 额度重置现已确认落地。监控站记录，OpenAI 于2026年12月19日22:00 UTC 对所有人进行了全量重置，并由 Tibo（@thsottiaux）确认。Tibo 的帖子称额度已“Back to 100%”，即已消耗的使用额度恢复到100%。</p><div class="imp"><b>意味着什么：</b>这意味着此前等待落地的 Codex 用户现在已可使用恢复满的额度。片段未提及下一次重置时间，后续仍需以官方负责人新公告为准。</div>
+<div class="foot"><span class="src">2026-12-19 gpt-resets.com</span><a class="read" href="https://gpt-resets.com/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip hot">重要</span><span class="chip">Codex</span><span class="chip">已公告待落地</span><span class="chip">转载线索</span></div>
+<h3>Codex 已公告的额度重置已过预计时间，是否落地仍未确认</h3><p class="sum">监控站 AI Reset 记录，Codex 最近一次已完成额度重置（即提前恢复已用掉的可用额度）在 12 月 12 日 4:09，12 月 19 日新公告的预定重置原话是“tomorrow by 4pm PST”，预计时间为 12 月 20 日 0:00，片段未注明该预计时间的时区。该站当前状态写明预计时间已经过去，但这轮重置是否完成仍未确认，且没有新公告。</p><div class="imp"><b>意味着什么：</b>这意味着不能把这轮重置当作已经到账，目前能确认的最新完成记录仍停在 12 月 12 日。等待额度的用户需以之后的确认消息为准，不能仅凭已过预计时间就认定额度已恢复。</div>
+<div class="foot"><span class="src">2026-12-20 ai-reset.baode.life</span><a class="read" href="https://ai-reset.baode.life/en/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip hot">重要</span><span class="chip">Gemini</span><span class="chip">无新重置</span></div>
+<h3>Gemini/Antigravity 最新全员重置仍是2026年12月5日，无新重置</h3><p class="sum">Google 于2026年12月5日（UTC 22:05）为所有 Antigravity 用户重置 Gemini 额度，覆盖所有计划。此后 @_mohansolo 12月18日的公告是 Gemini Helium 上线及额度消耗变化，不是全员重置。</p><div class="imp"><b>意味着什么：</b>Gemini 额度暂时没有免费回满的机会，按正常节奏用；有新公告刷新会第一时间标出来。</div>
+<div class="foot"><span class="src">2026-12-05 额度轮询记录（2026-12-19核查）</span></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip">Codex</span><span class="chip">已落地</span></div>
+<h3>Codex 上一次已确认全员重置：2026年12月12日</h3><p class="sum">@thsottiaux 于2026年12月12日公告重置落地（UTC 04:09，覆盖所有付费用户）。12月14至16日有用户观察到周额度提前回填，但无官方公告，监控站标记为未确认，按规则不计入全员重置。</p><div class="imp"><b>意味着什么：</b>这是新公告落地前的最近一次已确认重置，作为去重基线，后续只报新的。</div>
+<div class="foot"><span class="src">2026-12-12 额度轮询记录（2026-12-19核查）</span></div></article>
+<article class="ncard" data-sec="reset"><div class="top"><span class="chip sec">额度重置</span><span class="chip hot">重要</span><span class="chip">Codex</span><span class="chip">已公告待落地</span></div>
+<h3>Codex 新一轮额度重置已公告，最迟北京时间12月20日早8点前落地</h3><p class="sum">Codex 负责人 @thsottiaux 于北京时间2026年12月19日13:41发帖宣布新一轮重置，原文说最迟于太平洋时间12月19日16:00前落地，换算北京时间为12月20日08:00前。原帖没有明确写覆盖范围。12月19日16:24核查时公开监控仍显示为已公告、待落地，尚未确认生效。</p><div class="imp"><b>意味着什么：</b>今晚先把 Codex 额度用掉别浪费，落地后额度会回满；后续刷新会确认是否已落地。</div>
+<div class="foot"><span class="src">2026-12-20 08:00前落地 额度轮询记录（2026-12-19核查）</span></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip hot">重要</span><span class="chip">亚马逊</span><span class="chip">官方口头未发布</span><span class="chip">权威媒体</span></div>
+<h3>亚马逊称将推出开放权重模型 Ergo，但未公布发布日期</h3><p class="sum">36氪12月2日报道，亚马逊将推出名为Ergo的开放权重智能体推理模型；开放权重指公开模型参数供外部使用，智能体指能分步执行任务的AI系统。亚马逊副总裁彼得·德桑蒂斯称，内部评估中Ergo优于目前所有现有的开放权重模型，但承认尚不及最新前沿模型，只是超过几个月前最优秀的模型。片段没有给出Ergo的发布日期。</p><div class="imp"><b>意味着什么：</b>Ergo若上线，会给希望降低模型使用成本的企业多一个开放权重选项，但目前没有日期，不能据此安排上线时间。</div>
+<div class="foot"><span class="src"> www.36kr.com</span><a class="read" href="https://www.36kr.com/newsflashes/4094758641500928" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip">Moonshot / Kimi</span><span class="chip">纯传闻</span><span class="chip">转载线索</span></div>
+<h3>预测页面新增估 Kimi K4 年底前发布概率为1%，未经官方确认</h3><p class="sum">第三方预测页面 relay.fast 在2026年12月23日更新的表格中，把 Moonshot / Kimi 的 Kimi K4 列为预计模型，预测窗口为2026年12月31日前，置信度为1%。该说法未经官方确认，不能当作厂商的发布排期，片段也没有给出官方发布日期或模型细节。</p><div class="imp"><b>意味着什么：</b>第三方几乎不预期该模型在年底前发布，近期规划不应把 Kimi K4 纳入可用模型假设。</div>
+<div class="foot"><span class="src"> relay.fast</span><a class="read" href="https://relay.fast/ru/kalendar-modeley" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip hot">重要</span><span class="chip">OpenAI</span><span class="chip">纯传闻</span><span class="chip">转载线索</span></div>
+<h3>预测页面新增估 GPT Luna 6.1或更高版本在2027年1月31日前发布概率为85%，未经官方确认</h3><p class="sum">第三方预测页面 relay.fast 在2026年12月23日更新的表格中，把 OpenAI 的 GPT Luna（6.1+）列为预计模型，预测窗口为2027年1月31日前，置信度为85%。该说法未经官方确认，不能当作 OpenAI 的发布排期，片段也没有给出官方发布日期或模型细节。</p><div class="imp"><b>意味着什么：</b>这意味着2027年1月底前值得留意 OpenAI 官方动态，但现在不能据此锁定上线时间或做不可逆的排期安排。</div>
+<div class="foot"><span class="src"> relay.fast</span><a class="read" href="https://relay.fast/ru/kalendar-modeley" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip hot">重要</span><span class="chip">OpenAI</span><span class="chip">已发布</span><span class="chip">官方一手</span></div>
+<h3>GPT-6.3 Astra 已于2026-12-20发布（雷达核销）</h3><p class="sum">OpenAI官方称，已向所有Daybreak Red客户开放GPT-6.3 Astra，并减少其对网络安全任务的拒绝。官方称它是该公司最强的通用模型，可用于修补零日漏洞，也就是尚未有公开修补方案的漏洞，但对某些进攻性安全任务仍保留限制。</p><div class="imp"><b>意味着什么：</b>Astra的待发布状态可据此核销，不过片段只确认Daybreak Red客户的低拒绝访问，公开可用范围仍应以官方后续说明为准。</div>
+<div class="foot"><span class="src">2026-12-20 openai.com</span><a class="read" href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip hot">重要</span><span class="chip">OpenAI</span><span class="chip">已发布</span><span class="chip">官方一手</span></div>
+<h3>GPT-6.2 Cyber 已于2026-12-22发布（雷达核销）</h3><p class="sum">OpenAI官方介绍GPT-6.2 Cyber，称其是该公司在寻找漏洞利用方法、修补相关缺陷，以及红队测试补丁牢靠程度方面最强的模型；红队测试就是模拟攻击来检验防御。官方称已向部分精选客户开放该模型，包括通过Amazon Bedrock（亚马逊云上的模型服务入口）接入，片段并未说已全面公开。</p><div class="imp"><b>意味着什么：</b>这款网络安全模型可从待发布雷达核销为已有限上线，但普通用户仍不能据此认为已经可以使用，后续应关注官方扩围说明。</div>
+<div class="foot"><span class="src">2026-12-22 openai.com</span><a class="read" href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip hot">重要</span><span class="chip">OpenAI</span><span class="chip">官方口头未发布</span><span class="chip">官方一手</span></div>
+<h3>OpenAI扩大Daybreak Blue测试并称正准备扩围最新网络安全模型，未公布日期</h3><p class="sum">OpenAI官方称，部分Daybreak Red客户已可使用GPT-6.2 Cyber，包括通过Amazon Bedrock使用，Red客户还可使用对网络安全任务减少拒绝回答的GPT-6.3 Astra。与此同时，OpenAI正邀请更多Daybreak Blue个人和企业测试减少拒绝回答的GPT-6 Astra与GPT-6.1 Sol，并称这是为扩大最新网络安全关键模型的访问范围做准备，但片段未说明将扩大到哪些客户、何时实施。</p><div class="imp"><b>意味着什么：</b>这意味着最新网络安全关键模型的扩围仍在分阶段推进，Blue组目前在片段中只被邀请测试GPT-6 Astra和GPT-6.1 Sol。关注该方向的团队应等待OpenAI公布具体客户范围和日期，不要把准备扩围当作已经全面上线。</div>
+<div class="foot"><span class="src"> openai.com</span><a class="read" href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip hot">重要</span><span class="chip">OpenAI</span><span class="chip">官方口头未发布</span><span class="chip">转载线索</span></div>
+<h3>GPT-Ada状态变化：OpenAI已推出Voyager早期访问计划，但模型仍未全面发布</h3><p class="sum">OpenAI已推出名为Voyager的邀请制早期访问计划（只让获批的企业和研究机构先使用），首个纳入的是尚未全面发布的GPT-Ada。片段称该计划是在全面发布前提供下一代模型访问，但没有给出GPT-Ada面向公众发布的日期，也没说清获批标准。</p><div class="imp"><b>意味着什么：</b>这意味着GPT-Ada已从“将让部分客户使用”推进到计划落地，但普通用户仍用不到。后续应盯官方何时扩围，而不是把早期访问当成正式发布。</div>
+<div class="foot"><span class="src"> xnews.0xenzyme.dev</span><a class="read" href="https://xnews.0xenzyme.dev/en/Daily/2026-12-22-x-ai-daily/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip hot">重要</span><span class="chip">OpenAI</span><span class="chip">官方口头未发布</span><span class="chip">转载线索</span></div>
+<h3>OpenAI 被引述称 GPT-Ada 尚未发布，将让部分客户使用未发布模型</h3><p class="sum">时间线在12月21日条目中一处写 OpenAI 已发布 GPT-Ada，并称它在两周内做了两款游戏、帮助物理学家模拟加速膨胀的宇宙；同一条目引述新浪财经与 Fabu Finance 称，OpenAI 说尚未发布的 GPT-Ada 在芯片设计上表现更好，并将让部分客户使用未发布模型。片段没有说清“已发布”指模型上线还是发布介绍，也没有给出客户范围、开放时间或 GPT-Ada 是否在开放之列。</p><div class="imp"><b>意味着什么：</b>这意味着 OpenAI 可能先以受限客户访问的方式扩大未发布模型的使用范围，而不是直接全量上线。使用者暂时无法据此安排接入时间，需等 OpenAI 给出明确对象与日期。</div>
+<div class="foot"><span class="src"> whatshot.top</span><a class="read" href="https://whatshot.top/en/ai-timeline?scope=all&amp;source=official" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip hot">重要</span><span class="chip">xAI</span><span class="chip">官方承诺有窗口</span><span class="chip">转载线索</span></div>
+<h3>马斯克预估 Grok 4.9 将在12月17日发帖后三到四周推出</h3><p class="sum">ModelRumors.ai 12月21日更新的条目引述12月17日帖子称，马斯克为 Grok 4.8 定下12月21日当周的目标，并预估 Grok 4.9（1.8T，即1.8万亿参数，参数可粗略理解为模型规模）将在发帖后三到四周推出。片段没有给出 Grok 4.9 的具体日期，也没有说明其公开可用情况。</p><div class="imp"><b>意味着什么：</b>这意味着 xAI 已把 4.8 之后的下一小版本放进近几周的官方口径，但“三到四周”仍是预估而非确定上线日。依赖 Grok 的使用者可预留切换测试时间，不宜按某一天做硬性排期。</div>
+<div class="foot"><span class="src">12月17日发帖后三到四周 modelrumors.ai</span><a class="read" href="https://modelrumors.ai/rumors" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip">Google</span><span class="chip">纯传闻</span><span class="chip">转载线索</span></div>
+<h3>预测页面上调 Gemini 4.1 Carbon或更高版本年底前发布概率至10%，未经官方确认</h3><p class="sum">预测页面估计，Gemini 4.1 Carbon或更高版本在12月31日前发布的概率为10%。该数字未经 Google 官方确认，片段没有给出官方发布日期，不要当作排期。</p><div class="imp"><b>意味着什么：</b>概率虽有上调但绝对值仍低，只能作为远期观察信号。</div>
+<div class="foot"><span class="src"> www.polyguana.net</span><a class="read" href="https://www.polyguana.net/predictions/ai-models/release-dates" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip">Anthropic</span><span class="chip">纯传闻</span><span class="chip">转载线索</span></div>
+<h3>预测页面下调 Claude Fable 5.3或更高版本年底前发布概率至10%，未经官方确认</h3><p class="sum">预测页面估计，Claude Fable 5.3或更高版本在12月31日前发布的概率为10%。这只是预测概率，未经 Anthropic 官方确认，片段未给出官方日期，不要当作排期。</p><div class="imp"><b>意味着什么：</b>预测显示年底前发布希望较小，不宜为等待该版本而冻结现有方案。</div>
+<div class="foot"><span class="src"> www.polyguana.net</span><a class="read" href="https://www.polyguana.net/predictions/ai-models/release-dates" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="radar"><div class="top"><span class="chip sec">待发布雷达</span><span class="chip">OpenAI</span><span class="chip">纯传闻</span><span class="chip">转载线索</span></div>
+<h3>预测页面上调 GPT-6.1 Luna或更高版本年底前发布概率至30%，未经官方确认</h3><p class="sum">Polyguana预测页面将GPT-6.1 Luna或更高版本在年底前发布的概率标为22%，较此前已报道的57%明显下调。概率只是预测页面对发布可能性的估计，片段中没有厂商官方确认，也未说明下调原因，不能当作发布排期。</p><div class="imp"><b>意味着什么：</b>这意味着年底前用上该模型的预期应下调，但22%仍不是官方结论。做计划时应保留等不到的备选，并以厂商后续公告为准。</div>
+<div class="foot"><span class="src"> www.polyguana.net</span><a class="read" href="https://www.polyguana.net/predictions/ai-models/release-dates" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">Microsoft</span><span class="chip">转载线索</span></div>
+<h3>转载汇总称微软极简Freehand在11组前沿模型配置中胜过厂商Harness，低一档模型结果相反</h3><p class="sum">未经官方确认的转载汇总称，Harness工程即搭建模型之外的提示、工具、记忆、检查与限制，微软的Freehand论文是近期引发关注的发布之一。该汇总称，极简版Freehand在11组前沿模型配置中全部胜过Codex、Claude Code和Gemini CLI的厂商Harness，平均高5.1分且成本低45%。但换成三款低一档模型后，厂商Harness反过来高出5.1至6.7分，片段未说清评分满分与具体任务细节。</p><div class="imp"><b>意味着什么：</b>多组学售后不应默认堆叠工具和规则：强模型处理常规工单时可试极简工具集加关键质控门，低一档模型则保留更完整的编排、清单与独立验收。默认配置应按模型档位用同一批脱敏工单对照通过率、成本和审计轨迹后再定。</div>
+<div class="foot"><span class="src"> launchkudos.com</span><a class="read" href="https://launchkudos.com/it/news/what-is-harness-engineering-ai-coding-agent-harness" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip">小练习</span><span class="chip">练习</span></div>
+<h3>小练习：给一张长时程售后工单做上下文重置交接包演练</h3><p class="sum">用时约45分钟。先选一张已完成的脱敏多组学售后工单，用15分钟只根据工单材料写结构化交接包，包含样本清单与版本、分析参数、输入输出文件、质控结论、未决问题和禁止动作。再用15分钟开启不带原聊天记录的新会话，只提供交接包，让执行者复述当前状态、下一步和验收标准，并与原工单逐项核对遗漏。最后用15分钟故意删去一项关键参数或把一张结果图换成占位文件，检查质控门能否停止交付、指出缺项并写入审计日志；据此补齐交接包模板。验收标准是新会话不靠猜测即可续跑，缺关键信息时明确拦截而不是自行补全。</p><div class="imp"><b>意味着什么：</b>动手做完再对照本周的 Harness 资讯，看自己的做法和业界做法差在哪。</div>
+<div class="foot"><span class="src">2026-12-24 </span></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">InfoQ</span><span class="chip">权威媒体</span></div>
+<h3>InfoQ梳理智能体Harness从链、图到代码的演进并主张采用最简够用抽象</h3><p class="sum">InfoQ把Harness（模型外组织模型、工具与执行流程的工程层）分为三类：链是线性流程，延迟和计算成本最低、适合摘要等窄任务，但上游一处失败可能级联；图用节点和边表达条件分支、并行与状态管理，更适合复杂多步骤任务。代码型Harness把执行作为一等环节，在沙箱（隔离的运行环境）中迭代修正，文章称其能给出确定性、可验证的输出和最强的可靠性保证。文章建议把大语言模型输出当作不可信输入、把规划与执行解耦、深投可观测性，并选择能满足可靠性、速度与成本要求的最简抽象。</p><div class="imp"><b>意味着什么：</b>售后流程可据此分级：报告措辞润色用简单链，样本质控、差异分析和富集分析等带分支与依赖的步骤用图编排，真正跑脚本则放进隔离环境并以文件完整性、关键数字复算等确定性检查验收；模型只提交计划，执行与交付分别留痕。</div>
+<div class="foot"><span class="src"> www.infoq.com</span><a class="read" href="https://www.infoq.com/articles/agentic-ai-architecture-harness-evolution/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip">InfoQ</span><span class="chip">权威媒体</span></div>
+<h3>InfoQ将智能体Harness分为开发与运维两半并对比托管和自管建设方式</h3><p class="sum">InfoQ称，Harness是模型外把演示变成真实产品的全部工程层，开发一半负责跨会话记忆、工具与MCP（连接外部工具的接口方式）、检索、提示词和编排，运维一半负责可观测性、评测、护栏、模型路由、成本控制和追踪记录等可靠性工作。文章以AWS AgentCore为例说明Harness即服务，即由云厂商托管这层工程能力，并以Kubernetes上的LangChain加Agent Router为例说明自管方式，称两者提供相同能力。片段在此处截断，未说清文章最终的选型结论，只指出真正问题不在于能收到哪些能力。</p><div class="imp"><b>意味着什么：</b>多组学售后选型时可把验收表拆成两栏：开发栏核对标准操作流程检索、工具注册表和编排，运维栏核对全链路追踪、历史工单评测、成本上限和护栏日志；托管与自管用同一批脱敏工单实测后再定，避免只按功能清单采购。</div>
+<div class="foot"><span class="src"> www.infoq.com</span><a class="read" href="https://www.infoq.com/articles/agent-harness-build-one/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip">AWS</span><span class="chip">权威媒体</span></div>
+<h3>AWS的Clare Liguori称Strands已发展为生产用智能体Harness并以评测与钩子构成护栏</h3><p class="sum">InfoQ访谈介绍，AWS高级首席工程师、开源Strands Agents SDK技术负责人Clare Liguori参与的Strands已从Python SDK发展为在生产环境运行的完整智能体Harness，即模型外组织提示词、工具和执行流程的工程层。其模型驱动做法是提供系统提示词、一组工具并选定模型；被问及如何防止智能体失控时，Liguori称护栏来自评测（用预设任务检查行为是否达标）与钩子（在执行关键节点插入检查或拦截）的组合。她还称，前沿模型乃至较小开源模型在实践中真正失控的概率很小，并提到为这一小部分情况过度架构的问题，但片段未说清后续结论，也未给出具体概率或评测数据。</p><div class="imp"><b>意味着什么：</b>售后Harness可把钩子放在写交付目录、运行分析脚本和对外发送结果等关键节点，触发时记录工单号、参数与拦截原因；再用历史工单评测集验证放行和拦截是否正确，避免为罕见失控把所有常规差异分析都改成重型审批流。</div>
+<div class="foot"><span class="src"> www.infoq.com</span><a class="read" href="https://www.infoq.com/podcasts/strands-agents/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">knightboy.cn</span><span class="chip">转载线索</span></div>
+<h3>转载博客拆解长时程Harness的成本与上下文重置取舍，称完整Harness让Opus 4.5产出可玩应用</h3><p class="sum">未经官方确认的转载博客把Harness（模型外负责上下文、工具、循环与校验的工程层）用于长时程任务拆解，称同一提示词下Claude Opus 4.5配完整Harness用6小时、200美元做出能移动角色并实际游玩的卷轴游戏制作器，所称成本超过20倍。博客还称，换用更强的Opus 4.6并精简Harness后，浏览器DAW（数字音频工作站）用3小时50分钟、124.7美元完成编曲、混音与走带，但QA（质量检查）仍抓出时间轴不能拖拽和录音只是桩实现，即只有外壳而没有真功能。上下文处理上，压缩是把早期对话摘要后继续原会话，可能不可逆地丢细节；重置是清空后只带结构化交接物开新会话，起点更干净，但交接不全和编排成本更高。</p><div class="imp"><b>意味着什么：</b>对多组学售后长工单，应把Harness版本、耗时和模型成本记入工单审计，并用验收质控门专门查占位图、空表和未真正运行的分析步骤；会话反复卡在旧错误时优先用结构化交接包重置，交接包至少含样本清单、参数、已产出文件、质控结论和未决问题，而不是只靠压缩聊天记录续跑。</div>
+<div class="foot"><span class="src"> www.knightboy.cn</span><a class="read" href="https://www.knightboy.cn/ai/2026-12-23-harness-worth-more-than-model/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip">Roblox</span><span class="chip">权威媒体</span></div>
+<h3>Roblox称其智能体相关工作约30%至40%围绕评测</h3><p class="sum">Roblox的Andrew Swerdlow在InfoQ演讲中把自主软件开发生命周期拆为对齐与护栏、安全与访问、生产率衡量三部分。片段称，无论是持续运行的单用途智能体，还是引入新Harness、新模型或新供应商，团队都高度依赖评测来形成判断，并称约30%至40%的工作围绕评测展开。片段未说明该比例的统计口径。</p><div class="imp"><b>意味着什么：</b>多组学售后团队在更换模型、提示词或分析工具前，应预留明确的评测工时，用历史工单集比较准确性、质控拦截、返工率和单工单成本；没有评测证据时，不应仅凭演示效果把新Harness推广到正式交付。</div>
+<div class="foot"><span class="src"> www.infoq.com</span><a class="read" href="https://www.infoq.com/presentations/autonomous-ai-software-development-roblox/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">AI Harness Engineering论文作者</span><span class="chip">权威媒体</span></div>
+<h3>一项研究把Harness拆为十一项运行时职责并提出H0至H3分级与轨迹评测</h3><p class="sum">论文《AI Harness Engineering》提出，软件工程能力来自模型、Harness与环境组成的系统，其中Harness是协调观察、行动、反馈和完成判定的运行时底座。作者列出任务规格、上下文选择、工具访问、项目记忆、任务状态、可观测性、失败归因、验证、权限、熵审计和干预记录十一项职责，并以H0至H3四级逐步开放运行时支持。片段称，在受控验证任务中，低等级只产生最终补丁，高等级还能产生复现日志、失败归因、确定性要求检查和结构化验证报告。</p><div class="imp"><b>意味着什么：</b>售后Harness可按这十一项职责做缺口清单，并要求每张工单形成可审计的episode package，即把输入版本、工具调用、质控结果、人工干预和验收结论打包留痕；成熟度提升不只看模型回答，而看证据包是否完整可复现。</div>
+<div class="foot"><span class="src"> export.arxiv.org</span><a class="read" href="https://export.arxiv.org/pdf/2605.13357" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">InfoQ</span><span class="chip">权威媒体</span></div>
+<h3>InfoQ座谈提出把意图评测前移到Harness并用变异测试核查自动测试</h3><p class="sum">InfoQ一场关于生产环境AI的座谈指出，编码智能体生成生产代码的速度已超过人工逐行审阅能力。ThoughtWorks的Prem Chandrasekaran主张把风格与语法等战术检查自动化到CI/CD流水线，人工只审架构、业务意图和非功能要求；Zichuan Xiong提出在生成拉取请求前，先在Harness层评测意图。座谈还强调变异测试，即故意改动代码来检验测试是否真的测到逻辑，而非只追求覆盖率。</p><div class="imp"><b>意味着什么：</b>多组学售后交付可把文件命名、格式和脚本语法检查交给确定性流水线，人工集中审研究问题、分组设计与结论边界；同时用故意交换分组标签、改动阈值等变异样本验证质控门是否真能拦截错误结果。</div>
+<div class="foot"><span class="src"> www.infoq.com</span><a class="read" href="https://www.infoq.com/news/2026/10/ai-systems-production/" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">Daily D4 Digest</span><span class="chip">转载线索</span></div>
+<h3>转载汇总称企业Harness路由在1万席位下每年可回收380万至510万美元模型支出</h3><p class="sum">Daily D4 Digest称，一篇企业级Harness tokenomics论文测算，通过智能路由，即按任务或会话情况选择模型，在1万个席位规模下每年可回收380万至510万美元模型支出。片段还称存在反直觉交叉点：在长会话中，最贵的模型反而可能最便宜。片段未给出论文名称、测算假设与官方确认信息。</p><div class="imp"><b>意味着什么：</b>售后Harness的成本门不能只比较单次调用单价，还应按完整工单统计重试、上下文重读和人工返工成本；长链路多组学整合工单可评估强模型一次通过与便宜模型多次修复的总成本，再决定路由规则。</div>
+<div class="foot"><span class="src"> chronograph.rosenlidholm.se</span><a class="read" href="https://chronograph.rosenlidholm.se/digest/2026-12/2026-12-23" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">Daily D4 Digest</span><span class="chip">转载线索</span></div>
+<h3>转载汇总称HEXIS把智能体技能编译为有限状态机并平均提升16.2%成功率</h3><p class="sum">Daily D4 Digest称，HEXIS将智能体技能编译为有限状态机，也就是把可执行步骤、所处状态和允许的下一步跳转写成明确规则，并称平均成功率提升16.2%。片段将其概括为Specify、Verify、Apply，即先规格化、再验证、后应用的生命周期。片段未说明对比基线和评测任务，且该说法未经官方确认。</p><div class="imp"><b>意味着什么：</b>差异分析、富集分析和报告生成等售后技能可先定义状态与合法跳转，例如未通过样本质控不得进入差异分析、未生成审计记录不得交付；这样模型只能在确定性流程内选择动作，异常工单也能定位卡在哪一状态。</div>
+<div class="foot"><span class="src"> chronograph.rosenlidholm.se</span><a class="read" href="https://chronograph.rosenlidholm.se/digest/2026-12/2026-12-23" target="_blank" rel="noopener">读原文 ↗</a></div></article>
+<article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">Daily D4 Digest</span><span class="chip">转载线索</span></div>
+<h3>转载汇总称Claude Code审批拒绝文本中88%引入了新要求</h3><p class="sum">Daily D4 Digest汇总称，一项关于Claude Code自动审批模式的研究发现，权限提示实际上承担了隐性规格说明的作用，自动化后会使88%此前未明说的要求脱离回路。该汇总还称，88%的开发者拒绝文本引入了新要求，并建议把审批界面当作规格渠道来审计。片段未说明研究样本与方法，且该说法未经官方确认。</p><div class="imp"><b>意味着什么：</b>多组学售后Harness不应只记录批准或拒绝结论，还应把客户经理、分析人员在工单审批时补充的阈值、样本排除和交付格式要求结构化回填到验收清单；自动放行前要检查这些隐性要求是否已被质控门覆盖。</div>
+<div class="foot"><span class="src"> chronograph.rosenlidholm.se</span><a class="read" href="https://chronograph.rosenlidholm.se/digest/2026-12/2026-12-23" target="_blank" rel="noopener">读原文 ↗</a></div></article></div>
+<footer><div><b>Koh</b><br>westfaq.online</div><div>© 2026 Koh · 把想法做成东西</div></footer></div>
+<script>
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+const f=b.dataset.f;document.querySelectorAll('.ncard').forEach(c=>c.style.display=(f==='all'||c.dataset.sec===f)?'':'none');});
+</script></body></html>
