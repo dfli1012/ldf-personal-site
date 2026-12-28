@@ -1,87 +1,81 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>关于 · 东风</title><meta name="description" content="关于 东风。"><style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#faf6ef;--paper:#fffdf8;--ink:#2b2118;--mut:#8a7a68;--acc:#c96f5a;--acc2:#7a9e7e;--line:#e9ddcb;--chip:#f3e9d8}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
-::selection{background:#f6c9c0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
-nav .logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
-nav .logo span{color:var(--acc)}
-nav .links{display:flex;gap:6px}
-nav .links a{color:var(--mut);text-decoration:none;font-size:15px;padding:7px 15px;border-radius:999px}
-nav .links a:hover{color:var(--ink);background:var(--chip)}
-nav .links a.on{color:#fff;background:var(--acc);font-weight:600}
-header{padding:84px 0 44px}
-.kicker{color:var(--acc);letter-spacing:.28em;font-size:13px;font-weight:600}
-h1{font-family:Georgia,"Songti SC","STSong",serif;font-size:clamp(42px,7vw,72px);line-height:1.18;font-weight:800;margin:20px 0 22px}
-h1 em{font-style:normal;color:var(--acc)}
-.lead{font-size:18px;color:#5d4f40;max-width:680px;line-height:1.95}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.chip{background:var(--chip);border:1px solid var(--line);padding:7px 16px;border-radius:999px;font-size:14px}
-section{padding:44px 0}
-.sec-no{color:var(--acc);letter-spacing:.25em;font-size:13px;font-weight:600}
-h2{font-family:Georgia,"Songti SC",serif;font-size:clamp(28px,4vw,38px);margin:10px 0 8px}
-.sec-sub{color:var(--mut);margin-bottom:30px}
-.works{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:680px){.works{grid-template-columns:1fr}}
-.work{display:block;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;text-decoration:none;color:var(--ink);transition:.25s}
-.work:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(120,90,60,.14);border-color:#dcc7a8}
-.work .arrow{float:right;color:var(--acc);font-size:20px}
-.work b{font-size:21px;display:block;margin-bottom:8px}
-.work p{color:var(--mut);font-size:15px;line-height:1.8}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.tag{font-size:12.5px;background:var(--chip);color:#7a5c3e;padding:3px 12px;border-radius:999px}
-.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:34px;display:grid;gap:34px}
-.tl{position:relative}
-.tl::before{content:"";position:absolute;left:-42px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
-.tl .yr{color:var(--acc);font-weight:700;font-size:14px;letter-spacing:.1em}
-.tl b{font-size:19px;display:block;margin:4px 0}
-.tl p{color:var(--mut);max-width:640px}
-.quote{font-family:Georgia,"Songti SC",serif;font-size:clamp(24px,3.6vw,34px);line-height:1.6;font-weight:700;max-width:780px}
-.stats{display:flex;gap:52px;flex-wrap:wrap;margin-top:40px}
-.stats b{font-size:38px;display:block;font-family:Georgia,serif}
-.stats span{color:var(--mut);font-size:14px}
-.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;padding-bottom:70px}
-@media(max-width:680px){.vgrid{grid-template-columns:1fr}}
-.vcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.vcard.wide{grid-column:1/-1}
-.vcard video{width:100%;display:block;object-fit:contain;background:#000;aspect-ratio:9/16}
-.vcard.wide video{aspect-ratio:16/9}
-.meta{padding:20px 22px 24px}.meta b{font-size:18px}.meta p{color:var(--mut);font-size:14.5px;margin-top:6px;line-height:1.8}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 30px}
-.filters button{cursor:pointer;background:var(--paper);color:var(--mut);border:1px solid var(--line);padding:9px 22px;border-radius:999px;font-size:15px;font-family:inherit;transition:.2s}
-.filters button:hover{color:var(--ink)}
-.filters button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
-.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;padding-bottom:80px}
-.ncard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;transition:.25s}
-.ncard:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(120,90,60,.13)}
-.ncard .top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.ncard .chip{padding:3px 12px;font-size:12.5px}
-.ncard .chip.sec{color:var(--acc);font-weight:600}
-.ncard .chip.hot{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
-.ncard h3{font-size:19px;line-height:1.55;margin-bottom:12px}
-.ncard .sum{color:#5d4f40;font-size:14.5px;line-height:1.85}
-.ncard .imp{margin-top:16px;padding:14px 16px;border-radius:14px;background:#f7ecdd;color:#5d4a33;font-size:14px;line-height:1.8}
-.ncard .imp b{color:var(--acc)}
-.ncard .foot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.ncard .src{color:var(--mut);font-size:13px}
-.ncard a.read{color:var(--acc);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
-.updated{color:var(--mut);font-size:14px;margin-top:14px}
-footer{border-top:1px solid var(--line);padding:44px 0 54px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px}
-footer b{color:var(--ink);font-size:19px}
-.reveal{opacity:0;transform:translateY(22px);transition:.65s}.reveal.on{opacity:1;transform:none}
-</style></head><body>
-<nav><div class="in"><a class="logo" href="index.html">东风<span>.</span></a><div class="links"><a class="" href="index.html">首页</a><a class="" href="videos.html">视频创作</a><a class="" href="news.html">AI 资讯</a><a class="on" href="about.html">关于</a></div></div></nav>
-<div class="wrap">
-<header><div class="kicker">03 / ABOUT</div><h1>关于 <em>东风</em></h1></header>
-<section><p class="quote">「新工具先装上跑一遍，<br>失败记下来避坑。」</p>
-<div class="chips"><span class="chip">🎬 一二布布创作者</span><span class="chip">🤖 AI 资讯猎手</span><span class="chip">🛠 造物主型玩家</span><span class="chip">🧠 第二大脑信徒</span></div>
-<p class="lead" style="margin-top:34px">喜欢把想法做成能看、能玩的东西：AI 视频、代码动画、资讯工具。期待 AI 成为第二大脑，而作品是最诚实的进度条。这个站只放创作和资讯，工作内容不进来；后续有新作品，按分类往里种。</p>
-<div class="stats"><div><b>3</b><span>视频作品</span></div><div><b>4</b><span>资讯板块</span></div><div><b>1</b><span>个人站</span></div></div></section>
-<footer><div><b>东风</b><br>westfaq.online</div><div>© 2026 东风 · 在作品的荒原，野蛮生长</div></footer></div>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
-</body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>关于 — 东风</title>
+  <meta name="description" content="关于 东风：一二布布创作者与 AI 资讯猎手。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090814'/%3E%3Crect x='2' y='2' width='28' height='6' fill='%23ffbe2e'/%3E%3Crect x='2' y='10' width='28' height='6' fill='%23f05a1a'/%3E%3Crect x='2' y='18' width='28' height='6' fill='%23d62872'/%3E%3Crect x='2' y='26' width='28' height='4' fill='%237c3aed'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="topbar" aria-label="主导航">
+  <div class="topbar-spectrum" aria-hidden="true"></div>
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">东风<em>//</em></span>
+      <span class="brand-meta">WESTFAQ.ONLINE</span>
+    </a>
+    <div class="scale-pill" aria-hidden="true">
+      <span>22°C</span>
+      <span class="scale-bar"></span>
+      <span>98°C</span>
+    </div>
+    <div class="nav-links">
+      <a class="" href="index.html"><span class="ch">01</span>首页</a>
+      <a class="" href="videos.html"><span class="ch">02</span>视频创作</a>
+      <a class="" href="news.html"><span class="ch">03</span>AI 资讯</a>
+      <a class="on" href="about.html"><span class="ch">04</span>关于</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="shell">
+    <div class="sub-hero-grid">
+      <div>
+        <div class="sec-code">03 / ABOUT</div>
+        <h1 class="sub-stack"><span>关于</span><span class="acc">东风</span></h1>
+      </div>
+      <div class="spec-strip">
+        <span class="spec-lbl">OPERATOR PROFILE // 站点定位</span>
+        这个站只放创作和资讯，工作内容不进来；后续有新作品，按分类往里种。
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="about-body">
+    <div>
+      <div class="about-quote-box">
+        <p class="poster-quote">「新工具先装上跑一遍，<br><em>失败记下来避坑。</em>」</p>
+      </div>
+      <div class="id-strip">
+        <span class="id-tag"><strong>01</strong>一二布布创作者</span>
+        <span class="id-tag"><strong>02</strong>AI 资讯猎手</span>
+        <span class="id-tag"><strong>03</strong>造物主型玩家</span>
+        <span class="id-tag"><strong>04</strong>第二大脑信徒</span>
+      </div>
+      <p class="about-bio">喜欢把想法做成能看、能玩的东西：AI 视频、代码动画、资讯工具。期待 AI 成为第二大脑，而作品是最诚实的进度条。这个站只放创作和资讯，工作内容不进来；后续有新作品，按分类往里种。</p>
+    </div>
+
+    <aside class="about-panel reticle">
+      <div class="about-panel-title">SITE TELEMETRY // 站点计数</div>
+      <div class="about-stats">
+        <div class="about-stat"><span>视频作品</span><b>3</b></div>
+        <div class="about-stat"><span>资讯板块</span><b>4</b></div>
+        <div class="about-stat"><span>个人站</span><b>1</b></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="foot-brand"><b>东风</b><span>westfaq.online</span></div>
+    <div>© 2026 东风 · 在作品的荒原，野蛮生长</div>
+  </div>
+</footer>
+</body>
+</html>
