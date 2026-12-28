@@ -1,87 +1,70 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 资讯 · 东风</title><meta name="description" content="每日重要 AI 资讯卡片。"><style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#faf6ef;--paper:#fffdf8;--ink:#2b2118;--mut:#8a7a68;--acc:#c96f5a;--acc2:#7a9e7e;--line:#e9ddcb;--chip:#f3e9d8}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
-::selection{background:#f6c9c0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .in{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
-nav .logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
-nav .logo span{color:var(--acc)}
-nav .links{display:flex;gap:6px}
-nav .links a{color:var(--mut);text-decoration:none;font-size:15px;padding:7px 15px;border-radius:999px}
-nav .links a:hover{color:var(--ink);background:var(--chip)}
-nav .links a.on{color:#fff;background:var(--acc);font-weight:600}
-header{padding:84px 0 44px}
-.kicker{color:var(--acc);letter-spacing:.28em;font-size:13px;font-weight:600}
-h1{font-family:Georgia,"Songti SC","STSong",serif;font-size:clamp(42px,7vw,72px);line-height:1.18;font-weight:800;margin:20px 0 22px}
-h1 em{font-style:normal;color:var(--acc)}
-.lead{font-size:18px;color:#5d4f40;max-width:680px;line-height:1.95}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.chip{background:var(--chip);border:1px solid var(--line);padding:7px 16px;border-radius:999px;font-size:14px}
-section{padding:44px 0}
-.sec-no{color:var(--acc);letter-spacing:.25em;font-size:13px;font-weight:600}
-h2{font-family:Georgia,"Songti SC",serif;font-size:clamp(28px,4vw,38px);margin:10px 0 8px}
-.sec-sub{color:var(--mut);margin-bottom:30px}
-.works{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:680px){.works{grid-template-columns:1fr}}
-.work{display:block;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;text-decoration:none;color:var(--ink);transition:.25s}
-.work:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(120,90,60,.14);border-color:#dcc7a8}
-.work .arrow{float:right;color:var(--acc);font-size:20px}
-.work b{font-size:21px;display:block;margin-bottom:8px}
-.work p{color:var(--mut);font-size:15px;line-height:1.8}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.tag{font-size:12.5px;background:var(--chip);color:#7a5c3e;padding:3px 12px;border-radius:999px}
-.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:34px;display:grid;gap:34px}
-.tl{position:relative}
-.tl::before{content:"";position:absolute;left:-42px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
-.tl .yr{color:var(--acc);font-weight:700;font-size:14px;letter-spacing:.1em}
-.tl b{font-size:19px;display:block;margin:4px 0}
-.tl p{color:var(--mut);max-width:640px}
-.quote{font-family:Georgia,"Songti SC",serif;font-size:clamp(24px,3.6vw,34px);line-height:1.6;font-weight:700;max-width:780px}
-.stats{display:flex;gap:52px;flex-wrap:wrap;margin-top:40px}
-.stats b{font-size:38px;display:block;font-family:Georgia,serif}
-.stats span{color:var(--mut);font-size:14px}
-.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;padding-bottom:70px}
-@media(max-width:680px){.vgrid{grid-template-columns:1fr}}
-.vcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.vcard.wide{grid-column:1/-1}
-.vcard video{width:100%;display:block;object-fit:contain;background:#000;aspect-ratio:9/16}
-.vcard.wide video{aspect-ratio:16/9}
-.meta{padding:20px 22px 24px}.meta b{font-size:18px}.meta p{color:var(--mut);font-size:14.5px;margin-top:6px;line-height:1.8}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 30px}
-.filters button{cursor:pointer;background:var(--paper);color:var(--mut);border:1px solid var(--line);padding:9px 22px;border-radius:999px;font-size:15px;font-family:inherit;transition:.2s}
-.filters button:hover{color:var(--ink)}
-.filters button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
-.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;padding-bottom:80px}
-.ncard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;transition:.25s}
-.ncard:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(120,90,60,.13)}
-.ncard .top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.ncard .chip{padding:3px 12px;font-size:12.5px}
-.ncard .chip.sec{color:var(--acc);font-weight:600}
-.ncard .chip.hot{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
-.ncard h3{font-size:19px;line-height:1.55;margin-bottom:12px}
-.ncard .sum{color:#5d4f40;font-size:14.5px;line-height:1.85}
-.ncard .imp{margin-top:16px;padding:14px 16px;border-radius:14px;background:#f7ecdd;color:#5d4a33;font-size:14px;line-height:1.8}
-.ncard .imp b{color:var(--acc)}
-.ncard .foot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.ncard .src{color:var(--mut);font-size:13px}
-.ncard a.read{color:var(--acc);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
-.updated{color:var(--mut);font-size:14px;margin-top:14px}
-footer{border-top:1px solid var(--line);padding:44px 0 54px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px}
-footer b{color:var(--ink);font-size:19px}
-.reveal{opacity:0;transform:translateY(22px);transition:.65s}.reveal.on{opacity:1;transform:none}
-</style></head><body>
-<nav><div class="in"><a class="logo" href="index.html">东风<span>.</span></a><div class="links"><a class="" href="index.html">首页</a><a class="" href="videos.html">视频创作</a><a class="on" href="news.html">AI 资讯</a><a class="" href="about.html">关于</a></div></div></nav>
-<div class="wrap">
-<header><div class="kicker">02 / AI NEWS</div><h1>每日 <em>AI 资讯</em></h1>
-<p class="lead">按我的 AI 情报站划分：每日资讯、额度重置、X 信号、Harness 工程。每张卡片说清谁做了什么、意味着什么，关键资讯附原文链接。</p>
-<p class="updated">数据更新于 2026-12-28 · 来源分官方一手 / 权威媒体 / 转载线索，转载未官宣的会标明；X 信号为未官宣提前信号，按信号类型 / 来源账号 / 可信度标注</p></header>
-<div class="filters"><button class="on" data-f="all">全部</button><button data-f="news">每日资讯</button><button data-f="reset">额度重置</button><button data-f="xsignals">X 信号</button><button data-f="harness">Harness 工程</button></div>
-<div class="news-grid"><article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">OpenAI、Anthropic</span><span class="chip">转载线索</span></div>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>每日 AI 资讯 — 东风</title>
+  <meta name="description" content="按 AI 情报站四板块整理的每日 AI 资讯：每日资讯、额度重置、X 信号、Harness 工程。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090814'/%3E%3Crect x='2' y='2' width='28' height='6' fill='%23ffbe2e'/%3E%3Crect x='2' y='10' width='28' height='6' fill='%23f05a1a'/%3E%3Crect x='2' y='18' width='28' height='6' fill='%23d62872'/%3E%3Crect x='2' y='26' width='28' height='4' fill='%237c3aed'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="topbar" aria-label="主导航">
+  <div class="topbar-spectrum" aria-hidden="true"></div>
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">东风<em>//</em></span>
+      <span class="brand-meta">WESTFAQ.ONLINE</span>
+    </a>
+    <div class="scale-pill" aria-hidden="true">
+      <span>22°C</span>
+      <span class="scale-bar"></span>
+      <span>98°C</span>
+    </div>
+    <div class="nav-links">
+      <a class="" href="index.html"><span class="ch">01</span>首页</a>
+      <a class="" href="videos.html"><span class="ch">02</span>视频创作</a>
+      <a class="on" href="news.html"><span class="ch">03</span>AI 资讯</a>
+      <a class="" href="about.html"><span class="ch">04</span>关于</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="shell">
+    <div class="sub-hero-grid">
+      <div>
+        <div class="sec-code">02 / AI NEWS</div>
+        <h1 class="sub-stack"><span>每日</span><span class="acc">AI 资讯</span></h1>
+      </div>
+      <div class="spec-strip">
+        <span class="spec-lbl">SIGNAL SPECTRUM // 四板块情报监测</span>
+        按我的 AI 情报站划分：每日资讯、额度重置、X 信号、Harness 工程。每张卡片说清谁做了什么、意味着什么，关键资讯附原文链接。
+        <div class="updated-note">数据更新于 2026-12-28 · 来源分官方一手 / 权威媒体 / 转载线索，转载未官宣的会标明；X 信号为未官宣提前信号，按信号类型 / 来源账号 / 可信度标注</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="news-controls">
+  <div class="shell controls-in">
+    <div class="filters" role="tablist" aria-label="板块筛选">
+      <button class="on" data-f="all"><span class="sw"></span>全部<span class="cnt">48</span></button>
+      <button data-f="news"><span class="sw"></span>每日资讯<span class="cnt">12</span></button>
+      <button data-f="reset"><span class="sw"></span>额度重置<span class="cnt">12</span></button>
+      <button data-f="xsignals"><span class="sw"></span>X 信号<span class="cnt">12</span></button>
+      <button data-f="harness"><span class="sw"></span>Harness 工程<span class="cnt">12</span></button>
+    </div>
+    <div class="search-wrap">
+      <input class="search-input" id="q" type="search" placeholder="筛选标题、来源或关键词…" aria-label="筛选资讯">
+      <span class="match-count" id="matchCount">显示 48 / 48</span>
+    </div>
+  </div>
+</div>
+
+<main class="news-wrap">
+  <div class="shell">
+    <div class="news-grid"><article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">OpenAI、Anthropic</span><span class="chip">转载线索</span></div>
 <h3>12月27日简报称OpenAI与Anthropic确认模型发现密码学弱点</h3><p class="sum">该消息来自12月27日的日报汇总，未经官方确认。简报称两家实验室在测试未发布模型时，分别发现互联网密码学底层数学中的缺陷；密码学是保护网络通信与数据安全的数学方法，简报称这些弱点一直存在且并非迫近的公共威胁。两家已向美国政府报告，美国政府曾在12月2日的公告中引用相关发现，两家正把自身后量子迁移（换用能抵御量子计算攻击的加密方法）安排在2027年上半年。</p><div class="imp"><b>意味着什么：</b>这意味着前沿模型已能协助发现基础安全机制中的深层问题，相关机构需要提前规划加密体系升级，但简报并未显示公众面临即时风险。</div>
 <div class="foot"><span class="src">2026-12-27 aibriefs.news</span><a class="read" href="https://aibriefs.news/briefing/2026-12-27" target="_blank" rel="noopener">读原文 ↗</a></div></article>
 <article class="ncard" data-sec="news"><div class="top"><span class="chip sec">每日资讯</span><span class="chip hot">重要</span><span class="chip">Mistral</span><span class="chip">转载线索</span></div>
@@ -225,7 +208,46 @@ footer b{color:var(--ink);font-size:19px}
 <article class="ncard" data-sec="harness"><div class="top"><span class="chip sec">Harness 工程</span><span class="chip hot">重要</span><span class="chip">Xingjian Wang</span><span class="chip">转载线索</span></div>
 <h3>转载论文聚合页称RSIBench中Claude Opus 5自改Harness后留出集提升8.33个百分点</h3><p class="sum">转载论文聚合页称，RSIBench用于测试智能体能否改进自己的Harness，该消息未经官方确认。每轮智能体依据任务轨迹（执行过程记录）修订开源Pi Harness，模型权重保持不变；评测覆盖7个模型和100项任务，领域包括终端、环境学习、软件工程与科学，其RSI lift指标是最终Harness在留出集（未参与修订的测试集）上的分数减去初始Harness分数。片段称Claude Opus 5在全部留出任务上提升8.33个百分点，GPT-5.5总体仅提升0.55个百分点且表现不均。</p><div class="imp"><b>意味着什么：</b>售后Harness自动改提示词、工具说明或质控门时，应预留未参与调参的历史工单作留出集，并同时看总体与分转录组、蛋白组等任务类型的表现，防止只在熟悉工单上刷分。每次自改都要保留初始版、轨迹、评分差和回滚点，供验收与审计复核。</div>
 <div class="foot"><span class="src">themaoqiu.github.io</span><a class="read" href="https://themaoqiu.github.io/blog/papers-2026-12-26/" target="_blank" rel="noopener">读原文 ↗</a></div></article></div>
-<script>document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('.ncard').forEach(c=>c.style.display=(f==='all'||c.dataset.sec===f)?'':'none');});</script>
-<footer><div><b>东风</b><br>westfaq.online</div><div>© 2026 东风 · 在作品的荒原，野蛮生长</div></footer></div>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
-</body></html>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="foot-brand"><b>东风</b><span>westfaq.online</span></div>
+    <div>© 2026 东风 · 在作品的荒原，野蛮生长</div>
+  </div>
+</footer>
+<script>
+(() => {
+  const btns = document.querySelectorAll('.filters button');
+  const cards = Array.from(document.querySelectorAll('.ncard'));
+  const input = document.getElementById('q');
+  const counter = document.getElementById('matchCount');
+  let active = 'all';
+
+  function apply() {
+    const q = (input.value || '').trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const secOk = active === 'all' || c.dataset.sec === active;
+      const textOk = !q || c.textContent.toLowerCase().includes(q);
+      const show = secOk && textOk;
+      c.style.display = show ? '' : 'none';
+      if (show) shown++;
+    }
+    counter.textContent = '显示 ' + shown + ' / ' + cards.length;
+  }
+
+  btns.forEach(b => {
+    b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      active = b.dataset.f;
+      apply();
+    });
+  });
+  input.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
